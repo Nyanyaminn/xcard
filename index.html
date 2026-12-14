@@ -56,28 +56,28 @@ button{cursor:pointer}
 .shd{position:absolute;left:48px;top:44px;right:32px;bottom:28px;background:#141414;border-radius:10px}
 .win{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:2px solid #141414;border-radius:10px;overflow:hidden}
 .tb,.sb{flex:none;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#F3F2EE;font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace}
-.tb{height:42px;border-bottom:2px solid #141414;font-size:14px;font-weight:600}
-.sb{height:30px;border-top:2px solid #141414;font-size:12px;font-weight:500;color:#3A3A3A}
-.ctl{display:flex;gap:8px}.ctl i{width:14px;height:14px;border:2px solid #141414}.ctl i.f{background:#141414}
+.tb{height:52px;border-bottom:2px solid #141414;font-size:18px;font-weight:600}
+.sb{height:40px;border-top:2px solid #141414;font-size:15px;font-weight:500;color:#3A3A3A}
+.ctl{display:flex;gap:9px}.ctl i{width:17px;height:17px;border:2px solid #141414}.ctl i.f{background:#141414}
 .bd{flex:1;display:flex;min-height:0}
 .lp{width:330px;flex:none;padding:28px 30px;background-color:var(--c);background-size:cover;background-repeat:no-repeat;color:var(--on);border-right:2px solid #141414;display:flex;flex-direction:column;justify-content:flex-end}
 .nm.boxed{background:var(--c);padding:14px 18px;align-self:flex-start;max-width:100%;border:2px solid #141414}
 .lp h1{margin:0;font-weight:700;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
-.lp p{margin:8px 0 0;font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace;font-size:16px;font-weight:500;color:var(--onS);overflow-wrap:anywhere}
-.rp{flex:1;padding:22px 34px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
-.rp h2{margin:0 0 8px;font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace;font-size:13px;font-weight:600;color:#555}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:5px 12px;border:2px solid #141414}
+.lp p{margin:8px 0 0;font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace;font-size:20px;font-weight:500;color:var(--onS);overflow-wrap:anywhere}
+.rp{flex:1;padding:24px 34px;display:flex;flex-direction:column;gap:.95em;overflow:hidden}
+.rp h2{margin:0 0 .45em;font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace;font-size:.8em;font-weight:600;color:#555}
+.chips{display:flex;flex-wrap:wrap;gap:.45em}
+.chip{padding:.25em .65em;border:2px solid #141414}
 .chip.m{background:var(--c);color:var(--on);font-weight:500}
-.gd{margin:8px 0 0;color:#444;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.memo{margin:0;padding:12px 14px;border:2px solid #141414;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:#F7F6F2}
-.ngl{margin:0;padding:12px 14px;border:2px dashed #141414;list-style:none;display:flex;flex-direction:column;gap:5px;line-height:1.5}
-.ngl.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px}
-.ngl li{display:flex;gap:10px;overflow-wrap:anywhere}
+.gd{margin:.45em 0 0;color:#444;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.memo{margin:0;padding:.65em .8em;border:2px solid #141414;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:#F7F6F2}
+.ngl{margin:0;padding:.65em .8em;border:2px dashed #141414;list-style:none;display:flex;flex-direction:column;gap:.3em;line-height:1.5}
+.ngl.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1.4em}
+.ngl li{display:flex;gap:.55em;overflow-wrap:anywhere}
 .ngl b{flex:none;font-family:'IBM Plex Mono',monospace;font-weight:600}
-.trs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
-.trs div{display:flex;align-items:center;gap:10px}
-.bx{width:18px;height:18px;flex:none;border:2px solid #141414;display:flex;align-items:center;justify-content:center}
+.trs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45em 1.4em}
+.trs div{display:flex;align-items:center;gap:.55em}
+.bx{width:1.05em;height:1.05em;flex:none;border:2px solid #141414;display:flex;align-items:center;justify-content:center}
 .trs .off{color:#6A6A6A}
 </style>
   <div class="fit" id="fit"><div id="stage"><div class="card" id="card"></div></div></div>
@@ -192,9 +192,9 @@ textarea.one{min-height:44px;resize:none;overflow:hidden;display:block}
     <p class="hint">늘리기로 두면 글이 길어도 안 잘리고 카드가 아래로 길어져. 짧으면 16:9 그대로야.</p>
     <h2 style="margin-top:18px">본문 글자 크기</h2>
     <div class="seg" role="radiogroup" aria-label="본문 글자 크기">
-      <label><input type="radio" name="fs" value="14"><span>작게</span></label>
-      <label><input type="radio" name="fs" value="15"><span>보통</span></label>
-      <label><input type="radio" name="fs" value="17"><span>크게</span></label>
+      <label><input type="radio" name="fs" value="17"><span>보통</span></label>
+      <label><input type="radio" name="fs" value="20"><span>크게</span></label>
+      <label><input type="radio" name="fs" value="23"><span>아주 크게</span></label>
     </div>
   </div>
 </aside>
@@ -224,7 +224,7 @@ let uid = 1;
 const nid = () => 'i' + (uid++) + Date.now().toString(36);
 const fresh = () => ({
   nick: '닉네임', handle: 'yourid', mode: 'solid', color: '#C8E64A', mine: [],
-  photo: null, px: 50, py: 50, fs: 15, grow: true, sbL: '천천히 읽어줘', sbR: '',
+  photo: null, px: 50, py: 50, fs: 20, grow: true, sbL: '천천히 읽어줘', sbR: '',
   genres: [{ id: nid(), t: '메인 장르', m: true }, { id: nid(), t: '장르 2', m: false }, { id: nid(), t: '장르 3', m: false }],
   ng: '* NG 요소 하나\n* 한 줄에 하나씩 적으면 돼',
   traits: [{ id: nid(), t: '구독 · 언팔 자유', on: true }, { id: nid(), t: '멘션 · 리플 환영', on: true }, { id: nid(), t: '알티 많음', on: false }, { id: nid(), t: '성인', on: true }],
@@ -233,6 +233,7 @@ const fresh = () => ({
 });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
+if (![17, 20, 23].includes(+S.fs)) S.fs = +S.fs < 17 ? 17 : 20;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const okHex = (h) => /^#[0-9a-fA-F]{6}$/.test(h);
@@ -251,7 +252,7 @@ function persist() {
   }, 300);
 }
 
-const CHECK = (c) => `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.6 2.6L10 3"/></svg>`;
+const CHECK = (c) => `<svg style="width:.6em;height:.6em" viewBox="0 0 12 12" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.6 2.6L10 3"/></svg>`;
 
 function renderCard() {
   const c = okHex(S.color) ? S.color : '#C8E64A';
@@ -266,7 +267,7 @@ function renderCard() {
   const d = new Date(), pad = (n) => String(n).padStart(2, '0');
   const sbR = S.sbR.trim() || `마지막 수정 ${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
   const len = [...nick].length;
-  const nfs = len <= 5 ? 48 : len <= 8 ? 38 : len <= 12 ? 30 : 26;
+  const nfs = len <= 4 ? 60 : len <= 5 ? 52 : len <= 8 ? 40 : len <= 12 ? 32 : 28;
   const genres = S.genres.filter((g) => g.t.trim());
   const traits = S.traits.filter((x) => x.t.trim());
   const ngs = S.ng.split('\n').map((l) => l.replace(/^\s*[*\-•·]\s*/, '').trim()).filter(Boolean);
@@ -290,7 +291,7 @@ function renderCard() {
   const rp = $('rp');
   const over = !S.grow && rp.scrollHeight > rp.clientHeight + 1;
   const m = $('msg');
-  if (over) { m.className = 'msg warn'; m.textContent = '내용이 카드 밖으로 넘쳤어. "내용 따라 늘리기"로 바꾸거나 글자 크기를 작게 해줘.'; }
+  if (over) { m.className = 'msg warn'; m.textContent = '내용이 카드 밖으로 넘쳤어. "내용 따라 늘리기"로 바꾸거나 글자 크기를 한 단계 줄여줘.'; }
   else if (m.classList.contains('warn')) { m.className = 'msg'; m.textContent = ''; }
   if (typeof scaleIt === 'function') scaleIt();
   document.documentElement.style.setProperty('--sel', c);
