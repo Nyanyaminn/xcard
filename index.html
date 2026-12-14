@@ -112,7 +112,7 @@ button{cursor:pointer}
 .trs>div{display:flex;align-items:center;gap:.55em;overflow-wrap:anywhere}
 .trs .off{color:#737373}
 .bx{width:1.05em;height:1.05em;flex:none;display:flex;align-items:center;justify-content:center}
-.t-win{padding:36px 40px;background:#E6E4DE;--lpw:330px;--lph:160px}
+.t-win{padding:36px 40px;background:var(--obg,#E6E4DE);--lpw:330px;--lph:160px}
 .shd{position:absolute;left:48px;top:44px;right:32px;bottom:28px;background:#141414;border-radius:10px}
 .t-win .frame{background:#fff;border:2px solid #141414;border-radius:10px;overflow:hidden}
 .tb,.sb{flex:none;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#F3F2EE;font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace}
@@ -132,29 +132,30 @@ button{cursor:pointer}
 .t-win .ngl{padding:.65em .8em;border:2px dashed #141414}
 .t-win .ngl b{font-family:'IBM Plex Mono',monospace;font-weight:600}
 .t-win .bx{border:2px solid #141414}
-.t-block{background:#F6F5F1;--lpw:400px;--lph:190px}
+.t-block{background:var(--obg,#F6F5F1);color:var(--otx,#141414);--lpw:400px;--lph:190px}
 .t-block .lp{padding:40px 42px}
 .t-block .tag{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;letter-spacing:.12em}
 .t-block .lp p{font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace}
 .t-block .rp{padding:40px 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5em 2.2em;align-content:start}
-.t-block .s{border-top:2px solid #141414;padding-top:.6em;display:flex;flex-direction:column;gap:.75em}
+.t-block .s{border-top:2px solid currentColor;padding-top:.6em;display:flex;flex-direction:column;gap:.75em}
 .t-block .s-genre,.t-block .s-memo{grid-column:1/-1}
 .t-block h2{font-size:1.1em;font-weight:700;display:flex;align-items:baseline;gap:.55em}
-.t-block h2 i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.62em;font-weight:500;color:#5E5E5E}
-.t-block .chip{padding:.3em .85em;border-radius:999px;border:1.5px solid #141414}
+.t-block h2 i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.62em;font-weight:500;opacity:.65}
+.t-block .chip{padding:.3em .85em;border-radius:999px;border:1.5px solid currentColor}
 .t-block .chip.m{font-weight:500}
-.t-block .gd{color:#5E5E5E;font-size:.9em}
+.t-block .gd{opacity:.7;font-size:.9em}
+.t-block .trs .off{color:inherit;opacity:.55}
 .t-block .ngl{gap:.45em}
 .t-block .ngl b{display:flex;align-items:center;height:1.5em}
 .t-block .trs{grid-template-columns:minmax(0,1fr)}
-.t-block .bx{border:2px solid #141414;border-radius:3px}
-.t-ticket{padding:40px;background:#E9E6DF;--lpw:320px;--lph:180px}
+.t-block .bx{border:2px solid currentColor;border-radius:3px}
+.t-ticket{padding:40px;background:var(--obg,#E9E6DF);--lpw:320px;--lph:180px}
 .t-ticket .frame{border-radius:18px;overflow:hidden;background:#FFFDF8}
 .t-ticket .lp{padding:32px}
 .t-ticket .tag{font-size:14px;font-weight:700;letter-spacing:.1em}
 .t-ticket .lp h1{font-family:'Black Han Sans',sans-serif;font-weight:400;letter-spacing:0}
 .t-ticket.p-left .rp{border-left:3px dashed #CFC9BC}.t-ticket.p-right .rp{border-right:3px dashed #CFC9BC}.t-ticket.p-top .rp{border-top:3px dashed #CFC9BC}.t-ticket.p-bottom .rp{border-bottom:3px dashed #CFC9BC}
-.nt{position:absolute;z-index:2;width:32px;height:32px;border-radius:50%;background:#E9E6DF}
+.nt{position:absolute;z-index:2;width:32px;height:32px;border-radius:50%;background:var(--obg,#E9E6DF)}
 .p-left .nt{right:-17px}.p-right .nt{left:-17px}.p-left .n1,.p-right .n1{top:-16px}.p-left .n2,.p-right .n2{bottom:-16px}
 .p-top .nt{bottom:-17px}.p-bottom .nt{top:-17px}.p-top .n1,.p-bottom .n1{left:-16px}.p-top .n2,.p-bottom .n2{right:-16px}
 .t-ticket .rp{padding:32px 42px 30px;gap:1.2em;color:#1B1B1B}
@@ -240,6 +241,7 @@ textarea.one{min-height:44px;resize:none;overflow:hidden;display:block}
 .rng input{width:100%;accent-color:var(--ink)}
 .hid{display:none!important}
 .hint{margin:8px 0 0;font-size:13px;color:var(--mut)}
+#obgSw button[data-o=""]{font-size:12px;font-weight:600;background:repeating-linear-gradient(45deg,#E6E4DE 0 6px,#F6F5F1 6px 12px);color:#141414}
 details.pnl summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px;cursor:pointer;list-style:none}
 details.pnl summary::-webkit-details-marker{display:none}
 details.pnl summary h2{margin:0}
@@ -266,6 +268,15 @@ details.pnl[open] summary::after{content:'접기'}
       <label><input type="radio" name="pos" value="top"><span>위</span></label>
       <label><input type="radio" name="pos" value="bottom"><span>아래</span></label>
     </div>
+    <div id="obgBox">
+      <h2 style="margin-top:18px">바깥 배경색</h2>
+      <div class="sw" id="obgSw" aria-label="바깥 배경색"></div>
+      <div class="crow">
+        <input type="color" id="obgPick" aria-label="바깥 배경색 직접 고르기">
+        <input class="txt" id="obgHex" aria-label="바깥 배경색 코드" maxlength="7" spellcheck="false" placeholder="기본">
+      </div>
+    </div>
+    <p class="hint hid" id="obgNote">메신저는 바깥 배경이 곧 색 면이라, 위의 색 면 색을 바꾸면 돼.</p>
   </div>
 
   <div class="pnl">
@@ -391,7 +402,7 @@ let uid = 1;
 const nid = () => 'i' + (uid++) + Date.now().toString(36);
 const fresh = () => ({
   nick: '닉네임', handle: 'yourid', mode: 'solid', color: '#C8E64A', mine: [],
-  photo: null, px: 50, py: 50, fs: 20, grow: true, theme: 'win', pos: 'left', fontT: '', fontB: '', nkm: 'auto', nkc: '#141414', sbL: '천천히 읽어줘', sbR: '',
+  photo: null, px: 50, py: 50, fs: 20, grow: true, theme: 'win', pos: 'left', fontT: '', fontB: '', nkm: 'auto', nkc: '#141414', obg: '', sbL: '천천히 읽어줘', sbR: '',
   genres: [{ id: nid(), t: '메인 장르', m: true }, { id: nid(), t: '장르 2', m: false }, { id: nid(), t: '장르 3', m: false }],
   ng: '* NG 요소 하나\n* 한 줄에 하나씩 적으면 돼',
   traits: [{ id: nid(), t: '구독 · 언팔 자유', on: true }, { id: nid(), t: '멘션 · 리플 환영', on: true }, { id: nid(), t: '알티 많음', on: false }, { id: nid(), t: '성인', on: true }],
@@ -421,7 +432,7 @@ function persist() {
 
 const CHECK = (c) => `<svg style="width:.6em;height:.6em" viewBox="0 0 12 12" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.6 2.6L10 3"/></svg>`;
 
-const XMARK = '<svg aria-hidden="true" style="width:.7em;height:.7em" viewBox="0 0 14 14" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg>';
+const XMARK = '<svg aria-hidden="true" style="width:.7em;height:.7em" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg>';
 const BARS = [3, 1, 2, 1, 4, 1, 1, 3, 2, 1, 1, 4, 2, 1, 3, 1, 2, 2, 1, 4, 1, 3, 1, 2];
 function parts(D) {
   return {
@@ -552,7 +563,8 @@ function renderCard() {
   const fT = fontOf(FT, S.fontT), fB = fontOf(FB, S.fontB);
   card.className = `card t-${th} p-${pos}${S.grow ? ' auto' : ''}${photo ? ' ph' : ''}${fT.id ? ' cf-t' : ''}${fB.id ? ' cf-b' : ''}`;
   const nkCol = S.nkm === 'black' ? '#141414' : S.nkm === 'white' ? '#FFFFFF' : S.nkm === 'custom' && okHex(S.nkc) ? S.nkc : t.on;
-  card.style.cssText = `--c:${c};--on:${nkCol};--onS:${t.onS};--nk:${nkCol};--fs:${Math.round((+S.fs || 20) * (fB.k || 1))}px;` + (fT.id ? `--ft:'${fT.id}',sans-serif;--ftw:${fT.w};` : '') + (fB.id ? `--fb:'${fB.id}',sans-serif;` : '') + (T.photoOnCard ? photoCss : '');
+  const obg = okHex(S.obg) ? S.obg : '';
+  card.style.cssText = (obg ? `--obg:${obg};--otx:${tone(obg).on};` : '') + `--c:${c};--on:${nkCol};--onS:${t.onS};--nk:${nkCol};--fs:${Math.round((+S.fs || 20) * (fB.k || 1))}px;` + (fT.id ? `--ft:'${fT.id}',sans-serif;--ftw:${fT.w};` : '') + (fB.id ? `--fb:'${fB.id}',sans-serif;` : '') + (T.photoOnCard ? photoCss : '');
   const D = {
     c, on: nkCol, nick, hid,
     genres: S.genres.filter((g) => g.t.trim()),
@@ -577,6 +589,14 @@ function renderCard() {
   document.documentElement.style.setProperty('--selOn', t.on);
 }
 
+const OBG = ['', '#FFFFFF', '#F4F1EA', '#E6E4DE', '#DCE7F5', '#F9DDE5', '#E3F2DC', '#2A2A2E', '#141414'];
+function renderObg() {
+  $('obgSw').innerHTML = OBG.map((h) => `<button type="button" data-o="${h}" aria-pressed="${(S.obg || '') === h}" aria-label="${h || '디자인 기본'}" style="${h ? 'background:' + h : ''}">${h ? '' : '기본'}</button>`).join('');
+  $('obgPick').value = okHex(S.obg) ? S.obg : '#E6E4DE';
+  if (document.activeElement !== $('obgHex')) $('obgHex').value = (S.obg || '').toUpperCase();
+  $('obgBox').classList.toggle('hid', S.theme === 'chat');
+  $('obgNote').classList.toggle('hid', S.theme !== 'chat');
+}
 function renderPalette() {
   const all = PRESETS.concat(S.mine.filter((x) => !PRESETS.includes(x)));
   $('sw').innerHTML = all.map((h) => {
@@ -641,7 +661,7 @@ function renderFonts() {
   $('ftT').innerHTML = make(FT, S.fontT);
   $('ftB').innerHTML = make(FB, S.fontB);
 }
-function all() { syncForm(); renderPalette(); renderFonts(); renderGenres(); renderTraits(); renderCard(); fitAll(); }
+function all() { syncForm(); renderPalette(); renderObg(); renderFonts(); renderGenres(); renderTraits(); renderCard(); fitAll(); }
 const changed = () => { renderCard(); persist(); };
 $('fontPanel').addEventListener('toggle', renderFonts);
 [['ftT', 'fontT'], ['ftB', 'fontB']].forEach(([box, key]) => $(box).addEventListener('click', (e) => {
@@ -655,7 +675,11 @@ let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setT
 document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => { S.mode = r.value; syncForm(); changed(); }));
 document.querySelectorAll('input[name=fs]').forEach((r) => r.addEventListener('change', () => { S.fs = +r.value; changed(); }));
 document.querySelectorAll('input[name=grow]').forEach((r) => r.addEventListener('change', () => { S.grow = r.value === '1'; changed(); }));
-document.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener('change', () => { S.theme = r.value; syncForm(); changed(); }));
+document.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener('change', () => { S.theme = r.value; syncForm(); renderObg(); changed(); }));
+$('obgSw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.obg = b.dataset.o; renderObg(); changed(); });
+$('obgPick').addEventListener('input', (e) => { S.obg = e.target.value.toUpperCase(); renderObg(); changed(); });
+$('obgHex').addEventListener('input', (e) => { let v = e.target.value.trim(); if (!v) { S.obg = ''; renderObg(); changed(); return; } if (v[0] !== '#') v = '#' + v; if (okHex(v)) { S.obg = v.toUpperCase(); renderObg(); changed(); } });
+$('obgHex').addEventListener('blur', () => { $('obgHex').value = (S.obg || '').toUpperCase(); });
 document.querySelectorAll('input[name=nkm]').forEach((r) => r.addEventListener('change', () => { S.nkm = r.value; syncForm(); changed(); }));
 $('nkPick').addEventListener('input', (e) => { S.nkc = e.target.value.toUpperCase(); $('nkHex').value = S.nkc; changed(); });
 $('nkHex').addEventListener('input', (e) => { let v = e.target.value.trim(); if (v && v[0] !== '#') v = '#' + v; if (okHex(v)) { S.nkc = v.toUpperCase(); $('nkPick').value = S.nkc; changed(); } });
