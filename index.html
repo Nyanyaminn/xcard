@@ -202,7 +202,7 @@ button{cursor:pointer}
   <p class="msg" id="msg" role="status"></p>
 </section>
 
-<aside class="ed" aria-label="내용 편집">
+<aside class="ed" aria-label="편집">
 <style>
 .ed{display:flex;flex-direction:column;gap:14px}
 .pnl{background:var(--pn);border:2px solid var(--ln);border-radius:10px;padding:16px 16px 18px}
@@ -242,139 +242,153 @@ textarea.one{min-height:44px;resize:none;overflow:hidden;display:block}
 .hid{display:none!important}
 .hint{margin:8px 0 0;font-size:13px;color:var(--mut)}
 #obgSw button[data-o=""]{font-size:12px;font-weight:600;background:repeating-linear-gradient(45deg,#E6E4DE 0 6px,#F6F5F1 6px 12px);color:#141414}
-details.pnl summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px;cursor:pointer;list-style:none}
-details.pnl summary::-webkit-details-marker{display:none}
-details.pnl summary h2{margin:0}
-details.pnl summary::after{content:'펼치기';font-size:13px;color:var(--mut)}
-details.pnl[open] summary::after{content:'접기'}
-.sum{flex:1;font-size:13px;color:var(--mut);text-align:right}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:var(--pn);border:2px solid var(--ln);border-radius:10px}
+.tabs button{min-height:44px;border:0;border-radius:6px;background:transparent;font-size:16px;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.pane{display:flex;flex-direction:column;gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.fh.first{margin-top:0}
+#sw{grid-template-columns:repeat(6,minmax(0,1fr))}
+#obgSw{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+#obgSw button{min-height:30px}
+.fh small{font-weight:400;font-size:12px;margin-left:6px}
+details.fold{margin-top:14px;border-top:1.5px solid var(--ln);padding-top:6px}
+details.fold summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}
+details.fold summary::-webkit-details-marker{display:none}
+.ft{font-size:14px;font-weight:600;color:var(--mut)}
+details.fold summary::after{content:'고르기';font-size:13px;font-weight:600;padding:4px 10px;border:1.5px solid var(--ln);border-radius:999px}
+details.fold[open] summary::after{content:'접기'}
+.sum{flex:1;min-width:0;font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fh{margin:14px 0 8px;font-size:14px;font-weight:600;color:var(--mut)}
 .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .fg button{min-height:44px;padding:4px 6px;border:2px solid var(--ln);border-radius:6px;background:var(--pn);font-size:15px;line-height:1.2;word-break:keep-all}
 .fg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
-  <div class="pnl">
-    <h2>디자인</h2>
-    <div class="seg" role="radiogroup" aria-label="디자인">
-      <label><input type="radio" name="theme" value="win"><span>창</span></label>
-      <label><input type="radio" name="theme" value="block"><span>블록</span></label>
-      <label><input type="radio" name="theme" value="ticket"><span>티켓</span></label>
-      <label><input type="radio" name="theme" value="chat"><span>메신저</span></label>
-    </div>
-    <h2 style="margin-top:18px">색 면 위치</h2>
-    <div class="seg" role="radiogroup" aria-label="색 면 위치">
-      <label><input type="radio" name="pos" value="left"><span>왼쪽</span></label>
-      <label><input type="radio" name="pos" value="right"><span>오른쪽</span></label>
-      <label><input type="radio" name="pos" value="top"><span>위</span></label>
-      <label><input type="radio" name="pos" value="bottom"><span>아래</span></label>
-    </div>
-    <div id="obgBox">
-      <h2 style="margin-top:18px">바깥 배경색</h2>
-      <div class="sw" id="obgSw" aria-label="바깥 배경색"></div>
-      <div class="crow">
-        <input type="color" id="obgPick" aria-label="바깥 배경색 직접 고르기">
-        <input class="txt" id="obgHex" aria-label="바깥 배경색 코드" maxlength="7" spellcheck="false" placeholder="기본">
+  <div class="tabs" role="tablist" aria-label="편집 메뉴">
+    <button type="button" role="tab" id="tabC" aria-selected="true" aria-controls="paneC">내용 쓰기</button>
+    <button type="button" role="tab" id="tabD" aria-selected="false" aria-controls="paneD" tabindex="-1">꾸미기</button>
+  </div>
+
+  <div class="pane" id="paneC" role="tabpanel" aria-labelledby="tabC">
+    <div class="pnl">
+      <h2>기본</h2>
+      <div class="two">
+        <label class="fld"><span>닉네임</span><input class="txt" id="nick" autocomplete="off"></label>
+        <label class="fld"><span>아이디 (@ 빼고)</span><input class="txt" id="handle" autocomplete="off"></label>
+      </div>
+      <div id="sbBox" class="two">
+        <label class="fld"><span>하단 바 왼쪽</span><input class="txt" id="sbL" autocomplete="off"></label>
+        <label class="fld"><span>하단 바 오른쪽</span><input class="txt" id="sbR" autocomplete="off" placeholder="비우면 오늘 날짜"></label>
       </div>
     </div>
-    <p class="hint hid" id="obgNote">메신저는 바깥 배경이 곧 색 면이라, 위의 색 면 색을 바꾸면 돼.</p>
-  </div>
-
-  <div class="pnl">
-    <h2>기본</h2>
-    <label class="fld"><span>닉네임</span><input class="txt" id="nick" autocomplete="off"></label>
-    <label class="fld"><span>아이디 (@ 빼고)</span><input class="txt" id="handle" autocomplete="off"></label>
-    <div id="sbBox">
-    <label class="fld"><span>하단 바 왼쪽 문구 (창 디자인)</span><input class="txt" id="sbL" autocomplete="off"></label>
-    <label class="fld"><span>하단 바 오른쪽 문구 (비워두면 오늘 날짜)</span><input class="txt" id="sbR" autocomplete="off" placeholder="마지막 수정 날짜가 들어가"></label>
+    <div class="pnl">
+      <h2>파는 장르 <small>★ = 색 강조</small></h2>
+      <div class="lst" id="gl"></div>
+      <button class="add" type="button" id="gAdd">＋ 장르 추가</button>
+      <label class="fld" style="margin-top:14px"><span>장르 설명 (비우면 안 나와)</span><textarea id="gdesc" style="min-height:72px" placeholder="최애, 주력 CP, 요즘 빠진 것 같은 거"></textarea></label>
     </div>
-  </div>
-
-  <div class="pnl">
-    <h2>색 면</h2>
-    <div class="seg" role="radiogroup" aria-label="색 면 채우기">
-      <label><input type="radio" name="mode" value="solid"><span>단색</span></label>
-      <label><input type="radio" name="mode" value="photo"><span>사진</span></label>
-    </div>
-    <div class="sw" id="sw" aria-label="색 팔레트"></div>
-    <div class="crow">
-      <input type="color" id="pick" aria-label="직접 색 고르기">
-      <input class="txt" id="hex" aria-label="색 코드" maxlength="7" spellcheck="false">
-      <button class="ib" type="button" id="keep" aria-label="지금 색을 내 팔레트에 추가"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></button>
-    </div>
-    <p class="hint">＋를 누르면 지금 색이 팔레트 끝에 추가돼. 추가한 색은 선택된 상태에서 한 번 더 누르면 빠져.</p>
-    <h3 class="fh">색 위 글자색</h3>
-    <div class="seg" role="radiogroup" aria-label="색 위 글자색">
-      <label><input type="radio" name="nkm" value="auto"><span>자동</span></label>
-      <label><input type="radio" name="nkm" value="black"><span>검정</span></label>
-      <label><input type="radio" name="nkm" value="white"><span>흰색</span></label>
-      <label><input type="radio" name="nkm" value="custom"><span>직접</span></label>
-    </div>
-    <div class="crow hid" id="nkRow" style="margin-top:10px">
-      <input type="color" id="nkPick" aria-label="닉네임 글자색 고르기">
-      <input class="txt" id="nkHex" aria-label="닉네임 글자색 코드" maxlength="7" spellcheck="false">
-    </div>
-    <p class="hint">닉네임, 메인 장르, 체크 표시, 메신저 말풍선처럼 고른 색 위에 올라가는 글자가 전부 이 색이 돼. 자동은 배경이 밝으면 검정, 어두우면 흰색.</p>
-    <div id="photoBox" class="hid">
-      <div class="ph">
-        <label class="btn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">사진 고르기<input type="file" id="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>
-        <button class="btn" type="button" id="unphoto">사진 빼기</button>
-      </div>
-      <div class="rng" id="rng">
-        <span>가로 위치</span><input type="range" id="px" min="0" max="100" aria-label="사진 가로 위치">
-        <span>세로 위치</span><input type="range" id="py" min="0" max="100" aria-label="사진 세로 위치">
-      </div>
-      <p class="hint">사진 위에선 닉네임이 고른 색 박스 안에 들어가서 잘 읽혀.</p>
-    </div>
-  </div>
-
-  <div class="pnl">
-    <h2>파는 장르 <small>★ 누르면 색 강조</small></h2>
-    <div class="lst" id="gl"></div>
-    <button class="add" type="button" id="gAdd">＋ 장르 추가</button>
-    <label class="fld" style="margin-top:14px"><span>장르 설명 (비워두면 안 나와)</span><textarea id="gdesc" style="min-height:72px" placeholder="최애, 주력 CP, 요즘 빠진 것 같은 거"></textarea></label>
-  </div>
-
-  <div class="pnl">
-    <h2>NG 요소 <small>한 줄에 하나씩</small></h2>
-    <textarea id="ng" aria-label="NG 요소" placeholder="* 이런 식으로
+    <div class="pnl">
+      <h2>NG 요소 <small>한 줄에 하나씩</small></h2>
+      <textarea id="ng" aria-label="NG 요소" placeholder="* 이런 식으로
 * 한 줄에 하나씩"></textarea>
-    <p class="hint">줄마다 항목 하나가 돼. 앞에 * 나 - 는 붙여도 되고 안 붙여도 돼. 5개를 넘으면 카드에서 두 줄로 나눠서 보여줘.</p>
-  </div>
-
-  <div class="pnl">
-    <h2>성향 <small>체크한 건 칸이 채워져</small></h2>
-    <div class="lst" id="tl"></div>
-    <button class="add" type="button" id="tAdd">＋ 성향 추가</button>
-  </div>
-
-  <div class="pnl">
-    <h2>한마디</h2>
-    <textarea id="memo" aria-label="한마디"></textarea>
-  </div>
-
-  <div class="pnl">
-    <h2>카드 크기</h2>
-    <div class="seg" role="radiogroup" aria-label="카드 크기">
-      <label><input type="radio" name="grow" value="1"><span>내용 따라 늘리기</span></label>
-      <label><input type="radio" name="grow" value="0"><span>16:9 고정</span></label>
     </div>
-    <p class="hint">늘리기로 두면 글이 길어도 안 잘리고 카드가 아래로 길어져. 짧으면 16:9 그대로야.</p>
-    <h2 style="margin-top:18px">본문 글자 크기</h2>
-    <div class="seg" role="radiogroup" aria-label="본문 글자 크기">
-      <label><input type="radio" name="fs" value="17"><span>보통</span></label>
-      <label><input type="radio" name="fs" value="20"><span>크게</span></label>
-      <label><input type="radio" name="fs" value="23"><span>아주 크게</span></label>
+    <div class="pnl">
+      <h2>성향 <small>체크 = 칸 채움</small></h2>
+      <div class="lst" id="tl"></div>
+      <button class="add" type="button" id="tAdd">＋ 성향 추가</button>
+    </div>
+    <div class="pnl">
+      <h2>한마디</h2>
+      <textarea id="memo" aria-label="한마디"></textarea>
     </div>
   </div>
 
-  <details class="pnl" id="fontPanel">
-    <summary><h2>폰트</h2><span class="sum" id="fontSum"></span></summary>
-    <p class="hint" style="margin:10px 0 10px">버튼 글씨가 그 폰트 모양이야. "디자인 기본"은 고른 디자인에 원래 붙어 있는 폰트.</p>
-    <h3 class="fh">닉네임</h3>
-    <div class="fg" id="ftT" role="group" aria-label="닉네임 폰트"></div>
-    <h3 class="fh">본문</h3>
-    <div class="fg" id="ftB" role="group" aria-label="본문 폰트"></div>
-  </details>
+  <div class="pane hid" id="paneD" role="tabpanel" aria-labelledby="tabD">
+    <div class="pnl">
+      <h2>레이아웃</h2>
+      <h3 class="fh first">디자인</h3>
+      <div class="seg" role="radiogroup" aria-label="디자인">
+        <label><input type="radio" name="theme" value="win"><span>창</span></label>
+        <label><input type="radio" name="theme" value="block"><span>블록</span></label>
+        <label><input type="radio" name="theme" value="ticket"><span>티켓</span></label>
+        <label><input type="radio" name="theme" value="chat"><span>메신저</span></label>
+      </div>
+      <h3 class="fh">색 면 위치</h3>
+      <div class="seg" role="radiogroup" aria-label="색 면 위치">
+        <label><input type="radio" name="pos" value="left"><span>왼쪽</span></label>
+        <label><input type="radio" name="pos" value="right"><span>오른쪽</span></label>
+        <label><input type="radio" name="pos" value="top"><span>위</span></label>
+        <label><input type="radio" name="pos" value="bottom"><span>아래</span></label>
+      </div>
+      <h3 class="fh">카드 크기</h3>
+      <div class="seg" role="radiogroup" aria-label="카드 크기">
+        <label><input type="radio" name="grow" value="1"><span>내용 따라 늘리기</span></label>
+        <label><input type="radio" name="grow" value="0"><span>16:9 고정</span></label>
+      </div>
+    </div>
+
+    <div class="pnl">
+      <h2>색</h2>
+      <h3 class="fh first">색 면</h3>
+      <div class="seg" role="radiogroup" aria-label="색 면 채우기">
+        <label><input type="radio" name="mode" value="solid"><span>단색</span></label>
+        <label><input type="radio" name="mode" value="photo"><span>사진</span></label>
+      </div>
+      <div class="sw" id="sw" aria-label="색 팔레트"></div>
+      <div class="crow">
+        <input type="color" id="pick" aria-label="직접 색 고르기">
+        <input class="txt" id="hex" aria-label="색 코드" maxlength="7" spellcheck="false">
+        <button class="ib" type="button" id="keep" aria-label="지금 색을 내 팔레트에 추가 (추가한 색은 선택된 상태에서 다시 누르면 삭제)" title="내 팔레트에 추가"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></button>
+      </div>
+      <div id="photoBox" class="hid">
+        <div class="ph">
+          <label class="btn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">사진 고르기<input type="file" id="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+          <button class="btn" type="button" id="unphoto">사진 빼기</button>
+        </div>
+        <div class="rng" id="rng">
+          <span>가로 위치</span><input type="range" id="px" min="0" max="100" aria-label="사진 가로 위치">
+          <span>세로 위치</span><input type="range" id="py" min="0" max="100" aria-label="사진 세로 위치">
+        </div>
+      </div>
+      <h3 class="fh">색 위 글자색 <small>닉네임·메인 장르·체크</small></h3>
+      <div class="seg" role="radiogroup" aria-label="색 위 글자색">
+        <label><input type="radio" name="nkm" value="auto"><span>자동</span></label>
+        <label><input type="radio" name="nkm" value="black"><span>검정</span></label>
+        <label><input type="radio" name="nkm" value="white"><span>흰색</span></label>
+        <label><input type="radio" name="nkm" value="custom"><span>직접</span></label>
+      </div>
+      <div class="crow hid" id="nkRow" style="margin-top:10px">
+        <input type="color" id="nkPick" aria-label="색 위 글자색 고르기">
+        <input class="txt" id="nkHex" aria-label="색 위 글자색 코드" maxlength="7" spellcheck="false">
+      </div>
+      <div id="obgBox">
+        <h3 class="fh">바깥 배경색</h3>
+        <div class="sw" id="obgSw" aria-label="바깥 배경색"></div>
+        <div class="crow">
+          <input type="color" id="obgPick" aria-label="바깥 배경색 직접 고르기">
+          <input class="txt" id="obgHex" aria-label="바깥 배경색 코드" maxlength="7" spellcheck="false" placeholder="기본">
+        </div>
+      </div>
+      <p class="hint hid" id="obgNote">메신저는 바깥 배경이 곧 색 면이야.</p>
+    </div>
+
+    <div class="pnl">
+      <h2>글자</h2>
+      <h3 class="fh first">본문 크기</h3>
+      <div class="seg" role="radiogroup" aria-label="본문 글자 크기">
+        <label><input type="radio" name="fs" value="17"><span>보통</span></label>
+        <label><input type="radio" name="fs" value="20"><span>크게</span></label>
+        <label><input type="radio" name="fs" value="23"><span>아주 크게</span></label>
+      </div>
+      <details class="fold" id="fontPanel">
+        <summary><span class="ft">폰트</span><span class="sum" id="fontSum"></span></summary>
+        <h3 class="fh">닉네임</h3>
+        <div class="fg" id="ftT" role="group" aria-label="닉네임 폰트"></div>
+        <h3 class="fh">본문</h3>
+        <div class="fg" id="ftB" role="group" aria-label="본문 폰트"></div>
+      </details>
+    </div>
+  </div>
 </aside>
 </main>
 
@@ -664,6 +678,18 @@ function renderFonts() {
 function all() { syncForm(); renderPalette(); renderObg(); renderFonts(); renderGenres(); renderTraits(); renderCard(); fitAll(); }
 const changed = () => { renderCard(); persist(); };
 $('fontPanel').addEventListener('toggle', renderFonts);
+const TABS = [['tabC', 'paneC'], ['tabD', 'paneD']];
+function setTab(id, focus) {
+  TABS.forEach(([t, pn]) => { const on = t === id; $(t).setAttribute('aria-selected', on); $(t).tabIndex = on ? 0 : -1; $(pn).classList.toggle('hid', !on); });
+  if (focus) $(id).focus();
+  fitAll();
+  try { localStorage.setItem('xcard-tab', id); } catch (e) {}
+}
+TABS.forEach(([t], i) => {
+  $(t).addEventListener('click', () => setTab(t));
+  $(t).addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setTab(TABS[(i + 1) % 2][0], true); } });
+});
+try { const tb = localStorage.getItem('xcard-tab'); if (tb === 'tabD') setTab('tabD'); } catch (e) {}
 [['ftT', 'fontT'], ['ftB', 'fontB']].forEach(([box, key]) => $(box).addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   S[key] = b.dataset.f; renderFonts(); changed();
