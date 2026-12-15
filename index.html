@@ -74,7 +74,7 @@ button{cursor:pointer}
 <header class="top">
   <div>
     <h1>X 소개표 메이커</h1>
-    <p>오른쪽에서 고치면 카드가 바로 바뀌어. 다 되면 PNG로 저장.</p>
+    <p>오른쪽에서 고치면 카드가 바로 바뀝니다. 완성되면 PNG로 저장하세요.</p>
   </div>
   <div class="acts">
     <button class="btn" id="reset" type="button">처음부터</button>
@@ -261,6 +261,10 @@ textarea.one{min-height:42px;resize:none;overflow:hidden;display:block}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 .fh{margin:18px 0 8px;font-size:12.5px;font-weight:600;color:var(--mut)}
 .fh.first{margin-top:0}
+.nks{display:flex;align-items:center;gap:10px}
+.nks input{flex:1;accent-color:var(--ink);min-height:32px}
+.mini{flex:none;min-height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--trk);font-size:12.5px;font-weight:600;color:var(--ink)}
+.mini:hover{background:var(--ln2)}
 .fh small{font-weight:400;font-size:11.5px;margin-left:6px}
 details.fold{margin-top:16px;border-top:1px solid var(--ln2);padding-top:6px}
 details.fold summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}
@@ -295,7 +299,7 @@ details.fold[open] summary::after{content:'접기'}
       <h2>파는 장르 <small>★ = 색 강조</small></h2>
       <div class="lst" id="gl"></div>
       <button class="add" type="button" id="gAdd">＋ 장르 추가</button>
-      <label class="fld" style="margin-top:14px"><span>장르 설명 (비우면 안 나와)</span><textarea id="gdesc" style="min-height:72px" placeholder="장르 설명"></textarea></label>
+      <label class="fld" style="margin-top:14px"><span>장르 설명 (비워두면 표시되지 않아요)</span><textarea id="gdesc" style="min-height:72px" placeholder="장르 설명"></textarea></label>
     </div>
     <div class="pnl">
       <h2>NG 요소 <small>한 줄에 하나씩</small></h2>
@@ -379,7 +383,7 @@ details.fold[open] summary::after{content:'접기'}
           <input class="txt" id="obgHex" aria-label="바깥 배경색 코드" maxlength="7" spellcheck="false" placeholder="기본">
         </div>
       </div>
-      <p class="hint hid" id="obgNote">메신저는 바깥 배경이 곧 색 면이야.</p>
+      <p class="hint hid" id="obgNote">메신저는 바깥 배경이 곧 색 면이에요.</p>
     </div>
 
     <div class="pnl">
@@ -389,6 +393,11 @@ details.fold[open] summary::after{content:'접기'}
         <label><input type="radio" name="fs" value="17"><span>보통</span></label>
         <label><input type="radio" name="fs" value="20"><span>크게</span></label>
         <label><input type="radio" name="fs" value="23"><span>아주 크게</span></label>
+      </div>
+      <h3 class="fh">닉네임 크기 <small id="nksVal"></small></h3>
+      <div class="nks">
+        <input type="range" id="nks" min="60" max="160" step="5" aria-label="닉네임 크기 (퍼센트)">
+        <button type="button" class="mini" id="nksReset">자동</button>
       </div>
       <details class="fold" id="fontPanel">
         <summary><span class="ft">폰트</span><span class="sum" id="fontSum"></span></summary>
@@ -410,7 +419,7 @@ details.fold[open] summary::after{content:'접기'}
 </style>
 <div class="dlg hid" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
   <div>
-    <p id="dlgT"><b>여기선 바로 저장이 안 돼서 이미지로 띄웠어.</b> 이미지를 우클릭(폰은 길게 눌러서) 저장해줘.</p>
+    <p id="dlgT"><b>여기서는 바로 저장할 수 없어서 이미지로 띄웠어요.</b> 이미지를 우클릭(휴대폰은 길게 눌러서)해서 저장해 주세요.</p>
     <img id="dlgImg" alt="완성된 소개표 이미지">
     <button class="btn pri" type="button" id="dlgX">닫기</button>
   </div>
@@ -426,7 +435,7 @@ let uid = 1;
 const nid = () => 'i' + (uid++) + Date.now().toString(36);
 const fresh = () => ({
   nick: '닉네임', handle: 'yourid', mode: 'solid', color: '#C8E64A', mine: [],
-  photo: null, px: 50, py: 50, fs: 20, grow: true, theme: 'win', pos: 'left', fontT: '', fontB: '', nkm: 'auto', nkc: '#141414', obg: '', sbL: '이 부분도 수정 가능합니다', sbR: '',
+  photo: null, px: 50, py: 50, fs: 20, grow: true, theme: 'win', pos: 'left', fontT: '', fontB: '', nkm: 'auto', nkc: '#141414', obg: '', nks: 100, sbL: '이 부분도 수정 가능합니다', sbR: '',
   genres: [{ id: nid(), t: '메인 장르', m: true }, { id: nid(), t: '장르 2', m: false }, { id: nid(), t: '장르 3', m: false }],
   ng: '* NG 요소들 나열\n* 한 줄에 하나씩 적으면 됩니다',
   traits: [{ id: nid(), t: '구독 · 언팔 자유', on: true }, { id: nid(), t: '멘션 · 리플 환영', on: true }, { id: nid(), t: '알티 많음', on: false }, { id: nid(), t: '성인', on: true }],
@@ -590,7 +599,8 @@ function renderCard() {
   const hid = S.handle.trim().replace(/^@/, '');
   const d = new Date(), pad = (n) => String(n).padStart(2, '0');
   const nk = fontOf(FT, S.fontT).k || 1;
-  const nfs = Math.round((side ? nickSize(nick, T.lpw, 66) : nickSize(nick, 640, 96)) * nk);
+  const nks = Math.min(160, Math.max(60, +S.nks || 100)) / 100;
+  const nfs = Math.round((side ? nickSize(nick, T.lpw, 66) : nickSize(nick, 640, 96)) * nk * nks);
   const photoCss = photo ? `background-image:url('${S.photo}');background-position:${+S.px}% ${+S.py}%;` : '';
   const fT = fontOf(FT, S.fontT), fB = fontOf(FB, S.fontB);
   card.className = `card t-${th} p-${pos}${S.grow ? ' auto' : ''}${photo ? ' ph' : ''}${fT.id ? ' cf-t' : ''}${fB.id ? ' cf-b' : ''}`;
@@ -614,7 +624,7 @@ function renderCard() {
   const rp = $('rp');
   const over = !S.grow && rp.scrollHeight > rp.clientHeight + 1;
   const m = $('msg');
-  if (over) { m.className = 'msg warn'; m.textContent = '내용이 카드 밖으로 넘쳤어. "내용 따라 늘리기"로 바꾸거나 글자 크기를 한 단계 줄여줘.'; }
+  if (over) { m.className = 'msg warn'; m.textContent = '내용이 카드 밖으로 넘쳤어요. "내용 따라 늘리기"로 바꾸거나 글자 크기를 한 단계 줄여 주세요.'; }
   else if (m.classList.contains('warn')) { m.className = 'msg'; m.textContent = ''; }
   if (typeof scaleIt === 'function') scaleIt();
   document.documentElement.style.setProperty('--sel', c);
@@ -681,6 +691,8 @@ function syncForm() {
   document.querySelectorAll('input[name=pos]').forEach((r) => { r.checked = r.value === S.pos; });
   $('sbBox').classList.toggle('hid', S.theme !== 'win');
   $('px').value = S.px; $('py').value = S.py;
+  $('nks').value = +S.nks || 100;
+  $('nksVal').textContent = (+S.nks || 100) === 100 ? '자동 (글자 수에 맞춰)' : `자동의 ${+S.nks}%`;
   $('photoBox').classList.toggle('hid', S.mode !== 'photo');
   $('unphoto').disabled = !S.photo;
   $('rng').classList.toggle('hid', !S.photo);
@@ -729,6 +741,8 @@ $('nkPick').addEventListener('input', (e) => { S.nkc = e.target.value.toUpperCas
 $('nkHex').addEventListener('input', (e) => { let v = e.target.value.trim(); if (v && v[0] !== '#') v = '#' + v; if (okHex(v)) { S.nkc = v.toUpperCase(); $('nkPick').value = S.nkc; changed(); } });
 document.querySelectorAll('input[name=pos]').forEach((r) => r.addEventListener('change', () => { S.pos = r.value; changed(); }));
 ['px', 'py'].forEach((k) => $(k).addEventListener('input', (e) => { S[k] = +e.target.value; changed(); }));
+$('nks').addEventListener('input', (e) => { S.nks = +e.target.value; syncForm(); changed(); });
+$('nksReset').addEventListener('click', () => { S.nks = 100; syncForm(); changed(); });
 
 function setColor(h) { S.color = h; renderPalette(); changed(); }
 $('sw').addEventListener('click', (e) => {
@@ -770,7 +784,7 @@ function downscale(file) {
 $('file').addEventListener('change', async (e) => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   try { S.photo = await downscale(f); S.mode = 'photo'; S.px = 50; S.py = 50; syncForm(); changed(); }
-  catch (err) { $('msg').className = 'msg warn'; $('msg').textContent = '이 사진은 못 읽었어. 다른 파일로 해줘.'; }
+  catch (err) { $('msg').className = 'msg warn'; $('msg').textContent = '이 사진은 불러올 수 없어요. 다른 파일로 시도해 주세요.'; }
   e.target.value = '';
 });
 $('unphoto').addEventListener('click', () => { S.photo = null; syncForm(); changed(); });
@@ -815,7 +829,7 @@ $('tAdd').addEventListener('click', () => { S.traits.push(newT()); renderTraits(
 
 let armed = false, armT;
 $('reset').addEventListener('click', () => {
-  if (!armed) { armed = true; $('reset').textContent = '한 번 더 누르면 초기화'; armT = setTimeout(() => { armed = false; $('reset').textContent = '처음부터'; }, 3000); return; }
+  if (!armed) { armed = true; $('reset').textContent = '한 번 더 누르면 초기화돼요'; armT = setTimeout(() => { armed = false; $('reset').textContent = '처음부터'; }, 3000); return; }
   clearTimeout(armT); armed = false; $('reset').textContent = '처음부터';
   const mine = S.mine; S = fresh(); S.mine = mine; all(); persist();
 });
@@ -830,7 +844,7 @@ const timeout = (ms) => new Promise((r) => setTimeout(() => r(null), ms));
 
 $('save').addEventListener('click', async () => {
   const b = $('save'), m = $('msg');
-  if (typeof html2canvas !== 'function') { m.className = 'msg warn'; m.textContent = '저장 도구를 아직 못 불러왔어. 잠깐 뒤에 다시 눌러줘.'; return; }
+  if (typeof html2canvas !== 'function') { m.className = 'msg warn'; m.textContent = '저장 도구를 아직 불러오지 못했어요. 잠시 후 다시 눌러 주세요.'; return; }
   b.disabled = true; b.textContent = '만드는 중…';
   try {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -843,19 +857,19 @@ $('save').addEventListener('click', async () => {
     const name = (S.nick.trim() || '소개표').replace(/[\\/:*?"<>|#&']/g, '') + ' 소개표.png';
     const dl = dlP ? await Promise.race([dlP, timeout(1500)]) : null;
     if (dl) {
-      try { await dl.save({ filename: name, data: blob }); m.className = 'msg'; m.textContent = `PNG로 저장했어. (2400×${H * 2})`; return; }
-      catch (err) { if (err && err.code === 'declined') { m.className = 'msg'; m.textContent = '저장을 취소했어.'; return; } }
+      try { await dl.save({ filename: name, data: blob }); m.className = 'msg'; m.textContent = `PNG로 저장했어요. (2400×${H * 2})`; return; }
+      catch (err) { if (err && err.code === 'declined') { m.className = 'msg'; m.textContent = '저장을 취소했어요.'; return; } }
     }
     if (!window.claude) {
       const u = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(u), 4000);
-      m.className = 'msg'; m.textContent = `PNG로 저장했어. (2400×${H * 2})`; return;
+      m.className = 'msg'; m.textContent = `PNG로 저장했어요. (2400×${H * 2})`; return;
     }
     $('dlgImg').src = URL.createObjectURL(blob);
     $('dlg').classList.remove('hid'); $('dlgX').focus();
   } catch (err) {
-    m.className = 'msg warn'; m.textContent = '이미지를 만들다 문제가 생겼어. 다시 한 번 눌러줘.';
+    m.className = 'msg warn'; m.textContent = '이미지를 만드는 중에 문제가 생겼어요. 다시 한 번 눌러 주세요.';
   } finally { b.disabled = false; b.textContent = 'PNG 저장'; }
 });
 const closeDlg = () => { $('dlg').classList.add('hid'); const u = $('dlgImg').src; if (u.startsWith('blob:')) URL.revokeObjectURL(u); $('save').focus(); };
