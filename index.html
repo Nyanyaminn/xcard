@@ -252,6 +252,7 @@ textarea.one{min-height:42px;resize:none;overflow:hidden;display:block}
 .hid{display:none!important}
 .hint{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
 #obgSw{gap:7px}
+#obgSw button[data-o="transparent"]{background:repeating-conic-gradient(#D9D6CE 0 25%,#FFFFFF 0 50%) 0 0/10px 10px}
 #obgSw button[data-o=""]{background:repeating-linear-gradient(45deg,#E6E4DE 0 4px,#FFFFFF 4px 8px)}
 .tabs{position:sticky;top:12px;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;background:var(--trk);border:1px solid var(--ln2);border-radius:14px;box-shadow:0 4px 14px -8px rgba(0,0,0,.25)}
 .tabs button{min-height:38px;border:0;border-radius:10px;background:transparent;font-size:14.5px;font-weight:600;color:var(--mut);transition:background .15s,color .15s}
@@ -383,6 +384,7 @@ details.fold[open] summary::after{content:'접기'}
           <input class="txt" id="obgHex" aria-label="바깥 배경색 코드" maxlength="7" spellcheck="false" placeholder="기본">
         </div>
       </div>
+      <p class="hint hid" id="obgT">투명: PNG로 저장하면 바깥 여백 없이 카드만 저장돼요.</p>
       <p class="hint hid" id="obgNote">메신저는 바깥 배경이 곧 색 면이에요.</p>
     </div>
 
@@ -606,7 +608,8 @@ function renderCard() {
   card.className = `card t-${th} p-${pos}${S.grow ? ' auto' : ''}${photo ? ' ph' : ''}${fT.id ? ' cf-t' : ''}${fB.id ? ' cf-b' : ''}`;
   const nkCol = S.nkm === 'black' ? '#141414' : S.nkm === 'white' ? '#FFFFFF' : S.nkm === 'custom' && okHex(S.nkc) ? S.nkc : t.on;
   const obg = okHex(S.obg) ? S.obg : '';
-  card.style.cssText = (obg ? `--obg:${obg};--otx:${tone(obg).on};` : '') + `--c:${c};--on:${nkCol};--onS:${t.onS};--nk:${nkCol};--fs:${Math.round((+S.fs || 20) * (fB.k || 1))}px;` + (fT.id ? `--ft:'${fT.id}',sans-serif;--ftw:${fT.w};` : '') + (fB.id ? `--fb:'${fB.id}',sans-serif;` : '') + (T.photoOnCard ? photoCss : '');
+  const trans = S.obg === 'transparent' && (th === 'win' || th === 'ticket');
+  card.style.cssText = (obg ? `--obg:${obg};--otx:${tone(obg).on};` : trans ? '--obg:repeating-conic-gradient(#D9D6CE 0 25%,#FFFFFF 0 50%) 0 0/20px 20px;' : '') + `--c:${c};--on:${nkCol};--onS:${t.onS};--nk:${nkCol};--fs:${Math.round((+S.fs || 20) * (fB.k || 1))}px;` + (fT.id ? `--ft:'${fT.id}',sans-serif;--ftw:${fT.w};` : '') + (fB.id ? `--fb:'${fB.id}',sans-serif;` : '') + (T.photoOnCard ? photoCss : '');
   const D = {
     c, on: nkCol, nick, hid,
     genres: S.genres.filter((g) => g.t.trim()),
@@ -631,11 +634,14 @@ function renderCard() {
   document.documentElement.style.setProperty('--selOn', t.on);
 }
 
-const OBG = ['', '#FFFFFF', '#F4F1EA', '#E6E4DE', '#DCE7F5', '#F9DDE5', '#E3F2DC', '#2A2A2E', '#141414'];
+const OBG = ['transparent', '', '#FFFFFF', '#F4F1EA', '#E6E4DE', '#DCE7F5', '#F9DDE5', '#E3F2DC', '#2A2A2E', '#141414'];
 function renderObg() {
-  $('obgSw').innerHTML = OBG.map((h) => `<button type="button" data-o="${h}" aria-pressed="${(S.obg || '') === h}" aria-label="${h || '디자인 기본'}" title="${h || '디자인 기본'}" style="${h ? 'background:' + h : ''}"></button>`).join('');
+  const canT = S.theme === 'win' || S.theme === 'ticket';
+  const lab = (h) => h === 'transparent' ? '투명 (PNG에 카드만 저장)' : h || '디자인 기본';
+  $('obgSw').innerHTML = OBG.filter((h) => h !== 'transparent' || canT).map((h) => `<button type="button" data-o="${h}" aria-pressed="${(S.obg || '') === h}" aria-label="${lab(h)}" title="${lab(h)}" style="${okHex(h) ? 'background:' + h : ''}"></button>`).join('');
+  $('obgT').classList.toggle('hid', S.obg !== 'transparent' || !canT);
   $('obgPick').value = okHex(S.obg) ? S.obg : '#E6E4DE';
-  if (document.activeElement !== $('obgHex')) $('obgHex').value = (S.obg || '').toUpperCase();
+  if (document.activeElement !== $('obgHex')) $('obgHex').value = okHex(S.obg) ? S.obg.toUpperCase() : '';
   $('obgBox').classList.toggle('hid', S.theme === 'chat');
   $('obgNote').classList.toggle('hid', S.theme !== 'chat');
 }
@@ -735,7 +741,7 @@ document.querySelectorAll('input[name=theme]').forEach((r) => r.addEventListener
 $('obgSw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.obg = b.dataset.o; renderObg(); changed(); });
 $('obgPick').addEventListener('input', (e) => { S.obg = e.target.value.toUpperCase(); renderObg(); changed(); });
 $('obgHex').addEventListener('input', (e) => { let v = e.target.value.trim(); if (!v) { S.obg = ''; renderObg(); changed(); return; } if (v[0] !== '#') v = '#' + v; if (okHex(v)) { S.obg = v.toUpperCase(); renderObg(); changed(); } });
-$('obgHex').addEventListener('blur', () => { $('obgHex').value = (S.obg || '').toUpperCase(); });
+$('obgHex').addEventListener('blur', () => { $('obgHex').value = okHex(S.obg) ? S.obg.toUpperCase() : ''; });
 document.querySelectorAll('input[name=nkm]').forEach((r) => r.addEventListener('change', () => { S.nkm = r.value; syncForm(); changed(); }));
 $('nkPick').addEventListener('input', (e) => { S.nkc = e.target.value.toUpperCase(); $('nkHex').value = S.nkc; changed(); });
 $('nkHex').addEventListener('input', (e) => { let v = e.target.value.trim(); if (v && v[0] !== '#') v = '#' + v; if (okHex(v)) { S.nkc = v.toUpperCase(); $('nkPick').value = S.nkc; changed(); } });
@@ -848,23 +854,44 @@ $('save').addEventListener('click', async () => {
   b.disabled = true; b.textContent = '만드는 중…';
   try {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
-    const H = $('card').offsetHeight;
-    const cv = await html2canvas($('card'), {
-      scale: 2, backgroundColor: '#E6E4DE', logging: false, width: 1200, height: H, windowWidth: 1400, scrollX: 0, scrollY: 0,
-      onclone: (d) => { const st = d.getElementById('stage'); st.style.transform = 'none'; const f = d.getElementById('fit'); f.style.height = 'auto'; f.style.overflow = 'visible'; }
+    const card = $('card');
+    const H = card.offsetHeight;
+    const cut = S.obg === 'transparent' && (S.theme === 'win' || S.theme === 'ticket');
+    const full = await html2canvas(card, {
+      scale: 2, backgroundColor: cut ? null : '#E6E4DE', logging: false, width: 1200, height: H, windowWidth: 1400, scrollX: 0, scrollY: 0,
+      onclone: (d) => {
+        const st = d.getElementById('stage'); st.style.transform = 'none';
+        const f = d.getElementById('fit'); f.style.height = 'auto'; f.style.overflow = 'visible';
+        if (cut) { const c2 = d.getElementById('card'); c2.style.setProperty('--obg', 'transparent'); c2.style.background = 'transparent'; }
+      }
     });
+    let cv = full;
+    if (cut) {
+      const cr = card.getBoundingClientRect(), k = cr.width / 1200;
+      const rel = (el) => { const q = el.getBoundingClientRect(); return { x: (q.left - cr.left) / k, y: (q.top - cr.top) / k, w: q.width / k, h: q.height / k }; };
+      const boxes = [...card.querySelectorAll('.frame, .shd')].map(rel);
+      const x0 = Math.min(...boxes.map((b) => b.x)), y0 = Math.min(...boxes.map((b) => b.y));
+      const x1 = Math.max(...boxes.map((b) => b.x + b.w)), y1 = Math.max(...boxes.map((b) => b.y + b.h));
+      cv = document.createElement('canvas');
+      cv.width = Math.round((x1 - x0) * 2); cv.height = Math.round((y1 - y0) * 2);
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(full, Math.round(x0 * 2), Math.round(y0 * 2), cv.width, cv.height, 0, 0, cv.width, cv.height);
+      ctx.globalCompositeOperation = 'destination-out';
+      card.querySelectorAll('.nt').forEach((n) => { const b = rel(n); ctx.beginPath(); ctx.arc((b.x - x0 + b.w / 2) * 2, (b.y - y0 + b.h / 2) * 2, b.w, 0, Math.PI * 2); ctx.fill(); });
+    }
+    const OW = cv.width, OH = cv.height;
     const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
     const name = (S.nick.trim() || '소개표').replace(/[\\/:*?"<>|#&']/g, '') + ' 소개표.png';
     const dl = dlP ? await Promise.race([dlP, timeout(1500)]) : null;
     if (dl) {
-      try { await dl.save({ filename: name, data: blob }); m.className = 'msg'; m.textContent = `PNG로 저장했어요. (2400×${H * 2})`; return; }
+      try { await dl.save({ filename: name, data: blob }); m.className = 'msg'; m.textContent = `PNG로 저장했어요. (${OW}×${OH})`; return; }
       catch (err) { if (err && err.code === 'declined') { m.className = 'msg'; m.textContent = '저장을 취소했어요.'; return; } }
     }
     if (!window.claude) {
       const u = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(u), 4000);
-      m.className = 'msg'; m.textContent = `PNG로 저장했어요. (2400×${H * 2})`; return;
+      m.className = 'msg'; m.textContent = `PNG로 저장했어요. (${OW}×${OH})`; return;
     }
     $('dlgImg').src = URL.createObjectURL(blob);
     $('dlg').classList.remove('hid'); $('dlgX').focus();
