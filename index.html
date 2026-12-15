@@ -180,13 +180,25 @@ button{cursor:pointer}
 .t-chat .tag{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
 .t-chat .tag i{width:12px;height:12px;border-radius:50%;background:var(--on)}
 .t-chat .lp h1{font-weight:800;letter-spacing:-.03em}
-.t-chat .rp{background:#fff;border-radius:26px}
-.ch{height:58px;flex:none;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E6E6E2;font-size:17px;font-weight:700}
-.ch i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#1A1A1A;margin-left:5px}
-.msgs{flex:1;min-height:0;padding:18px 24px 20px;display:flex;flex-direction:column;gap:.75em}
-.mi{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.mi h2{font-size:.76em;font-weight:700;color:#6E6E68}
-.bb{max-width:92%;padding:.7em .95em;background:#F1F1EC;border-radius:18px 18px 18px 6px}
+.t-chat .rp{background:#E9ECF1;border-radius:26px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35)}
+.ch{height:66px;flex:none;padding:0 18px;display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #E2E5EA}
+.av{width:40px;height:40px;flex:none;border-radius:50%;background-color:var(--c);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.av svg{width:56%;height:56%}
+.who{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.who b{font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{display:flex;align-items:center;gap:6px;font-size:12px;color:#6F737C}
+.who small i{width:7px;height:7px;border-radius:50%;background:#2BB673}
+.ico{display:flex;gap:16px;align-items:center;color:#2A2D33}
+.msgs{flex:1;min-height:0;padding:22px 22px 18px;display:flex;flex-direction:column;gap:.7em}
+.day{align-self:center;padding:3px 12px;border-radius:999px;background:rgba(30,35,45,.1);font-size:12px;font-weight:600;color:#4A4E57}
+.grp{display:flex;gap:10px;align-items:flex-start}
+.grp>.av{width:38px;height:38px}
+.stk{flex:1;min-width:0;display:flex;flex-direction:column;gap:.55em}
+.mi{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.mi h2{font-size:.74em;font-weight:700;color:#5F636C}
+.line{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+.line time{flex:none;font-size:11px;color:#858993;white-space:nowrap}
+.bb{max-width:92%;min-width:0;padding:.65em .9em;background:#fff;border-radius:4px 18px 18px 18px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
 .bb .gd{margin-top:.5em!important;color:#4A4A45;font-size:.9em}
 .t-chat .chip{padding:.15em .7em;border-radius:999px;background:#fff;border:1.5px solid #CFCFC8}
 .t-chat .chip.m{background:var(--c);border-color:transparent;font-weight:700}
@@ -194,9 +206,21 @@ button{cursor:pointer}
 .t-chat .trs{grid-template-columns:repeat(2,auto);column-gap:1.6em}
 .t-chat .bx{border-radius:50%;background:#1A1A1A}
 .t-chat .bx.o{background:none;border:2px solid #7A7A74}
-.mo{margin-top:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.mo .memo{max-width:80%;padding:.7em .95em;background:var(--c);color:var(--on);border-radius:18px 18px 6px 18px;font-weight:500}
-.mo small{font-size:12px;color:#6E6E68}
+.mo{margin-top:auto;display:flex;justify-content:flex-end}
+.mo .line{justify-content:flex-end;max-width:84%}
+.mo .rd{flex:none;font-size:11px;line-height:1.35;color:#858993;text-align:right}
+.mo .rd b{display:block;color:#4A4E57;font-weight:700}
+.mo .memo{max-width:80%;min-width:0;padding:.65em .9em;background:var(--c);color:var(--on);border-radius:18px 4px 18px 18px;font-weight:500;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.tbar{height:56px;flex:none;padding:0 18px;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;background:#fff;border-bottom:1px solid #E2E5EA;color:#2A2D33}
+.cbar{flex:none;display:flex;justify-content:space-between;gap:16px;padding:11px 22px 12px;background:#fff;border-top:1px solid #E2E5EA;font-size:13px;font-weight:500;color:#6F737C}
+.tbar b{text-align:center;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbar .bk{display:flex}
+.tbar .dt{display:flex;gap:4px;justify-content:flex-end}
+.tbar .dt i{width:5px;height:5px;border-radius:50%;background:#2A2D33}
+.ibar{flex:none;padding:10px 14px;display:flex;align-items:center;gap:10px;background:#fff;border-top:1px solid #E2E5EA}
+.ibar .pl{width:32px;height:32px;flex:none;border-radius:50%;background:#EEF0F4;display:flex;align-items:center;justify-content:center;color:#5F636C}
+.ibar .fk{flex:1;height:40px;border-radius:999px;background:#F2F3F6;display:flex;align-items:center;padding:0 16px;font-size:14px;color:#9A9EA7}
+.ibar .snd{width:40px;height:40px;flex:none;border-radius:50%;background:var(--c);color:var(--on);display:flex;align-items:center;justify-content:center}
 .card.cf-b .rp,.card.cf-b .rp *{font-family:var(--fb)!important}
 .card.cf-t .lp h1{font-family:var(--ft)!important;font-weight:var(--ftw)!important;letter-spacing:-.01em!important}
 </style>
@@ -528,7 +552,10 @@ const TH = {
       const P = parts(D);
       const mi = (t, b) => `<div class="mi"><h2>${t}</h2><div class="bb">${b}</div></div>`;
       const box = (on) => `<span class="bx${on ? '' : ' o'}">${on ? CHECK('#FFFFFF') : ''}</span>`;
-      const rp = `<div class="rp" id="rp"><div class="ch"><span>${esc(D.nick)} 님의 소개</span><span aria-hidden="true"><i></i><i></i><i></i></span></div><div class="msgs">${D.hasG ? mi('파는 장르', P.chips + P.gd) : ''}${D.ngs.length ? mi('NG 요소', P.ng('•', false)) : ''}${D.traits.length ? mi('성향', P.tr(box)) : ''}${D.memo ? `<div class="mo">${P.memo}<small>읽음</small></div>` : ''}</div></div>`;
+      const ins = [D.hasG ? mi('파는 장르', P.chips + P.gd) : '', D.ngs.length ? mi('NG 요소', P.ng('•', false)) : '', D.traits.length ? mi('성향', P.tr(box)) : ''].join('');
+      const SV = (d) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+      const top = `<div class="tbar"><span class="bk">${SV('<path d="M15 5l-7 7 7 7"/>')}</span><b></b><span class="dt" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
+      const rp = `<div class="rp" id="rp">${top}<div class="msgs">${ins}${D.memo ? `<div class="mo">${P.memo}</div>` : ''}</div><div class="cbar"><span>${esc(D.sbL)}</span><span>${esc(D.sbR)}</span></div></div>`;
       return `<div class="frame"><div class="bd">${lp}${rp}</div></div>`;
     }
   }
@@ -614,7 +641,7 @@ function renderCard() {
   const trans = S.obg === 'transparent' && (th === 'win' || th === 'ticket');
   card.style.cssText = (obg ? `--obg:${obg};--otx:${tone(obg).on};` : trans ? '--obg:repeating-conic-gradient(#D9D6CE 0 25%,#FFFFFF 0 50%) 0 0/20px 20px;' : '') + `--c:${c};--on:${nkCol};--onS:${t.onS};--nk:${nkCol};--fs:${Math.round((+S.fs || 20) * (fB.k || 1))}px;` + (fT.id ? `--ft:'${fT.id}',sans-serif;--ftw:${fT.w};` : '') + (fB.id ? `--fb:'${fB.id}',sans-serif;` : '') + (T.photoOnCard ? photoCss : '');
   const D = {
-    c, on: nkCol, nick, hid,
+    c, on: nkCol, nick, hid, photoUrl: photo ? S.photo : '',
     genres: S.genres.filter((g) => g.t.trim()),
     traits: S.traits.filter((x) => x.t.trim()),
     ngs: S.ng.split('\n').map((l) => l.replace(/^\s*[*\-•·]\s*/, '').trim()).filter(Boolean),
@@ -712,7 +739,7 @@ function syncForm() {
   $('nkPick').value = okHex(S.nkc) ? S.nkc : '#141414';
   if (document.activeElement !== $('nkHex')) $('nkHex').value = (S.nkc || '').toUpperCase();
   document.querySelectorAll('input[name=pos]').forEach((r) => { r.checked = r.value === S.pos; });
-  $('sbBox').classList.toggle('hid', S.theme !== 'win');
+  $('sbBox').classList.toggle('hid', S.theme !== 'win' && S.theme !== 'chat');
   $('px').value = S.px; $('py').value = S.py; $('pz').value = +S.pz || 100;
   $('nks').value = +S.nks || 100;
   $('nksVal').textContent = (+S.nks || 100) === 100 ? '자동 (글자 수에 맞춰)' : `자동의 ${+S.nks}%`;
