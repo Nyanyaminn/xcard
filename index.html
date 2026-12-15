@@ -361,8 +361,10 @@ details.fold[open] summary::after{content:'접기'}
           <button class="btn" type="button" id="unphoto">사진 빼기</button>
         </div>
         <div class="rng" id="rng">
+          <p class="hint" style="grid-column:1/-1;margin:0 0 4px">사진이 색 면에 딱 맞으면 한쪽 방향은 움직일 데가 없어요. 확대를 올리면 가로·세로 다 움직여요.</p>
           <span>가로 위치</span><input type="range" id="px" min="0" max="100" aria-label="사진 가로 위치">
           <span>세로 위치</span><input type="range" id="py" min="0" max="100" aria-label="사진 세로 위치">
+          <span>확대</span><input type="range" id="pz" min="100" max="300" step="5" aria-label="사진 확대">
         </div>
       </div>
       <h3 class="fh">색 위 글자색 <small>닉네임·메인 장르·체크</small></h3>
@@ -588,6 +590,7 @@ function nickSize(nick, inner, cap) {
   return Math.round(Math.max(28, Math.min(cap, inner / Math.max(u, 1))));
 }
 
+let photoDimsLoading = false;
 function renderCard() {
   const c = okHex(S.color) ? S.color : '#C8E64A';
   const t = tone(c);
@@ -624,6 +627,20 @@ function renderCard() {
   const notch = T.notch ? '<span class="nt n1" aria-hidden="true"></span><span class="nt n2" aria-hidden="true"></span>' : '';
   const lp = `<div class="lp" style="${T.photoOnCard ? '' : photoCss}">${tag}${nm}${notch}</div>`;
   card.innerHTML = T.build(D, lp);
+  if (photo) {
+    const tg = T.photoOnCard ? card : card.querySelector('.lp');
+    if (S.pw && S.ph && tg) {
+      const W = tg.offsetWidth, H = tg.offsetHeight;
+      const sc = Math.max(W / S.pw, H / S.ph) * Math.min(300, Math.max(100, +S.pz || 100)) / 100;
+      tg.style.backgroundSize = `${Math.ceil(S.pw * sc)}px ${Math.ceil(S.ph * sc)}px`;
+    } else if (!photoDimsLoading) {
+      photoDimsLoading = true;
+      const im = new Image();
+      im.onload = () => { S.pw = im.naturalWidth; S.ph = im.naturalHeight; photoDimsLoading = false; renderCard(); };
+      im.onerror = () => { photoDimsLoading = false; };
+      im.src = S.photo;
+    }
+  }
   const rp = $('rp');
   const over = !S.grow && rp.scrollHeight > rp.clientHeight + 1;
   const m = $('msg');
@@ -696,7 +713,7 @@ function syncForm() {
   if (document.activeElement !== $('nkHex')) $('nkHex').value = (S.nkc || '').toUpperCase();
   document.querySelectorAll('input[name=pos]').forEach((r) => { r.checked = r.value === S.pos; });
   $('sbBox').classList.toggle('hid', S.theme !== 'win');
-  $('px').value = S.px; $('py').value = S.py;
+  $('px').value = S.px; $('py').value = S.py; $('pz').value = +S.pz || 100;
   $('nks').value = +S.nks || 100;
   $('nksVal').textContent = (+S.nks || 100) === 100 ? '자동 (글자 수에 맞춰)' : `자동의 ${+S.nks}%`;
   $('photoBox').classList.toggle('hid', S.mode !== 'photo');
@@ -746,7 +763,7 @@ document.querySelectorAll('input[name=nkm]').forEach((r) => r.addEventListener('
 $('nkPick').addEventListener('input', (e) => { S.nkc = e.target.value.toUpperCase(); $('nkHex').value = S.nkc; changed(); });
 $('nkHex').addEventListener('input', (e) => { let v = e.target.value.trim(); if (v && v[0] !== '#') v = '#' + v; if (okHex(v)) { S.nkc = v.toUpperCase(); $('nkPick').value = S.nkc; changed(); } });
 document.querySelectorAll('input[name=pos]').forEach((r) => r.addEventListener('change', () => { S.pos = r.value; changed(); }));
-['px', 'py'].forEach((k) => $(k).addEventListener('input', (e) => { S[k] = +e.target.value; changed(); }));
+['px', 'py', 'pz'].forEach((k) => $(k).addEventListener('input', (e) => { S[k] = +e.target.value; changed(); }));
 $('nks').addEventListener('input', (e) => { S.nks = +e.target.value; syncForm(); changed(); });
 $('nksReset').addEventListener('click', () => { S.nks = 100; syncForm(); changed(); });
 
@@ -780,7 +797,7 @@ function downscale(file) {
         const cv = document.createElement('canvas');
         cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-        res(cv.toDataURL('image/jpeg', 0.9));
+        res({ url: cv.toDataURL('image/jpeg', 0.9), w: cv.width, h: cv.height });
       };
       img.src = fr.result;
     };
@@ -789,7 +806,7 @@ function downscale(file) {
 }
 $('file').addEventListener('change', async (e) => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
-  try { S.photo = await downscale(f); S.mode = 'photo'; S.px = 50; S.py = 50; syncForm(); changed(); }
+  try { const im = await downscale(f); S.photo = im.url; S.pw = im.w; S.ph = im.h; S.pz = 100; S.mode = 'photo'; S.px = 50; S.py = 50; syncForm(); changed(); }
   catch (err) { $('msg').className = 'msg warn'; $('msg').textContent = '이 사진은 불러올 수 없어요. 다른 파일로 시도해 주세요.'; }
   e.target.value = '';
 });
