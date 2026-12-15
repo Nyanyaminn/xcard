@@ -426,7 +426,7 @@ let uid = 1;
 const nid = () => 'i' + (uid++) + Date.now().toString(36);
 const fresh = () => ({
   nick: '닉네임', handle: 'yourid', mode: 'solid', color: '#C8E64A', mine: [],
-  photo: null, px: 50, py: 50, fs: 20, grow: true, theme: 'win', pos: 'left', fontT: '', fontB: '', nkm: 'auto', nkc: '#141414', obg: '', sbL: '천천히 읽어줘', sbR: '',
+  photo: null, px: 50, py: 50, fs: 20, grow: true, theme: 'win', pos: 'left', fontT: '', fontB: '', nkm: 'auto', nkc: '#141414', obg: '', sbL: '이 부분도 수정 가능합니다', sbR: '',
   genres: [{ id: nid(), t: '메인 장르', m: true }, { id: nid(), t: '장르 2', m: false }, { id: nid(), t: '장르 3', m: false }],
   ng: '* NG 요소들 나열\n* 한 줄에 하나씩 적으면 됩니다',
   traits: [{ id: nid(), t: '구독 · 언팔 자유', on: true }, { id: nid(), t: '멘션 · 리플 환영', on: true }, { id: nid(), t: '알티 많음', on: false }, { id: nid(), t: '성인', on: true }],
@@ -442,6 +442,7 @@ if (![17, 20, 23].includes(+S.fs)) S.fs = +S.fs < 17 ? 17 : 20;
   const OLD_GD = ['장르 설명을 적는 칸. 최애나 주력 CP 같은 거.'];
   if (OLD_NG.includes(S.ng)) S.ng = F.ng;
   if (OLD_GD.includes(S.gdesc)) S.gdesc = F.gdesc;
+  if (['천천히 읽어줘', '수정 가능합니다'].includes(S.sbL)) S.sbL = F.sbL;
 }
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
