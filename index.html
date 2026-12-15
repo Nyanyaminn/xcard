@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>X 소개표 메이커</title>
-<meta name="claude:search" content="X(트위터)에 올릴 소개표 이미지를 만드는 편집기. 닉네임, 파는 장르, NG 요소, 성향 체크리스트, 한마디를 입력하면 프로그램 창·블록·티켓·메신저 중 고른 디자인의 카드 미리보기가 바로 바뀌고 PNG로 저장할 수 있다. 닉네임이 들어가는 색 면은 단색 팔레트나 사진으로 채우고 왼쪽·오른쪽·위·아래로 옮길 수 있다. 트친소 소개표, 프로필 카드 생성기.">
+<meta name="claude:search" content="X(트위터)에 올릴 소개표 이미지를 만드는 편집기. 닉네임, 소비 장르, NG 요소, 성향 체크리스트, 한마디를 입력하면 프로그램 창·블록·티켓·메신저 중 고른 디자인의 카드 미리보기가 바로 바뀌고 PNG로 저장할 수 있다. 닉네임이 들어가는 색 면은 단색 팔레트나 사진으로 채우고 왼쪽·오른쪽·위·아래로 옮길 수 있다. 트친소 소개표, 프로필 카드 생성기.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Black+Han+Sans&family=Gothic+A1:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -204,7 +204,7 @@ button{cursor:pointer}
 .t-chat .chip.m{background:var(--c);border-color:transparent;font-weight:700}
 .t-chat .ngl{gap:.15em}
 .t-chat .trs{grid-template-columns:repeat(2,auto);column-gap:1.6em}
-.t-chat .bx{border-radius:50%;background:#1A1A1A}
+.t-chat .bx{border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .t-chat .bx.o{background:none;border:2px solid #7A7A74}
 .mo{margin-top:auto;display:flex;justify-content:flex-end}
 .mo .line{justify-content:flex-end;max-width:84%}
@@ -212,6 +212,43 @@ button{cursor:pointer}
 .mo .rd b{display:block;color:#4A4E57;font-weight:700}
 .mo .memo{max-width:80%;min-width:0;padding:.65em .9em;background:var(--c);color:var(--on);border-radius:18px 4px 18px 18px;font-weight:500;box-shadow:0 1px 1px rgba(0,0,0,.06)}
 .tbar{height:56px;flex:none;padding:0 18px;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;background:#fff;border-bottom:1px solid #E2E5EA;color:#2A2D33}
+.t-player{background:var(--obg,#F3F1EC);color:var(--otx,#1B1B1B);font-family:'Noto Sans KR',sans-serif;--lpw:380px;--lph:200px}
+.t-player .lp{padding:40px 40px 34px;gap:24px}
+.t-player .lp h1{font-weight:900;letter-spacing:-.04em}
+.pc{display:flex;flex-direction:column;gap:20px;width:100%}
+.p-top .pc,.p-bottom .pc{order:2;margin-left:auto;width:340px;flex:none}
+.pbar{position:relative;height:5px;border-radius:3px;background:var(--trk2)}
+.pbar i{position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:3px;background:var(--nk)}
+.pbar b{position:absolute;left:38%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--nk)}
+.pctl{display:flex;align-items:center;justify-content:space-between;color:var(--nk)}
+.pp{width:58px;height:58px;border-radius:50%;background:var(--nk);color:var(--c);display:flex;align-items:center;justify-content:center}
+.t-player .rp{padding:34px 40px 34px 42px;gap:1em}
+.t-player h2{font-size:.8em;font-weight:700;opacity:.62;margin-bottom:.35em!important}
+.t-player h2.big{font-size:1.25em;font-weight:900;letter-spacing:-.02em;opacity:1;margin-bottom:0!important}
+.t-player .gd{margin:.1em 0 .5em!important;font-size:.85em;opacity:.62}
+.trk{list-style:none;padding:0;margin:.3em 0 0!important}
+.trk li{display:flex;align-items:center;gap:.9em;padding:.5em .8em;border-bottom:1px solid var(--ln4)}
+.trk li.m{background:var(--tint);border-radius:10px;border-bottom-color:transparent;font-weight:700}
+.trk .n{width:1.5em;flex:none;font-size:.78em;opacity:.55}
+.trk li.m .n{opacity:1;color:var(--ink)}
+.trk .tt{flex:1;min-width:0;overflow-wrap:anywhere}
+.eq{display:flex;align-items:flex-end;gap:3px;height:.9em;flex:none}
+.eq i{width:4px;background:var(--ink)}
+.eq i:nth-child(1){height:55%}.eq i:nth-child(2){height:100%}.eq i:nth-child(3){height:75%}
+.ngp{list-style:none;padding:0;opacity:.62}
+.ngp li{display:flex;align-items:center;gap:.7em;padding:.25em .8em;overflow-wrap:anywhere}
+.ngp svg{width:.9em;height:.9em;flex:none}
+.sws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45em 1.4em;padding:0 .8em}
+.sws>div{display:flex;align-items:center;justify-content:space-between;gap:.6em;overflow-wrap:anywhere}
+.sws .off{opacity:.6}
+.sw2{position:relative;width:2.2em;height:1.3em;flex:none;border-radius:1em;background:var(--ink)}
+.sw2 i{position:absolute;top:.18em;right:.18em;width:.94em;height:.94em;border-radius:50%;background:#fff}
+.off .sw2{background:rgba(127,127,127,.4)}
+.off .sw2 i{right:auto;left:.18em}
+.mbox{margin-top:auto;padding:.75em .9em;border-radius:12px;background:var(--mbg)}
+.mbox h2{margin-bottom:.2em!important}
+.pft{display:flex;justify-content:space-between;gap:16px;font-size:13px;opacity:.6}
+.t-player .rp>.pft:nth-child(2),.t-player .rp>section:not(.mbox)+.pft{margin-top:auto}
 .cbar{flex:none;display:flex;justify-content:space-between;gap:16px;padding:11px 22px 12px;background:#fff;border-top:1px solid #E2E5EA;font-size:13px;font-weight:500;color:#6F737C}
 .tbar b{text-align:center;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbar .bk{display:flex}
@@ -321,7 +358,7 @@ details.fold[open] summary::after{content:'접기'}
       </div>
     </div>
     <div class="pnl">
-      <h2>파는 장르 <small>★ = 색 강조</small></h2>
+      <h2>소비 장르 <small>★ = 색 강조</small></h2>
       <div class="lst" id="gl"></div>
       <button class="add" type="button" id="gAdd">＋ 장르 추가</button>
       <label class="fld" style="margin-top:14px"><span>장르 설명 (비워두면 표시되지 않아요)</span><textarea id="gdesc" style="min-height:72px" placeholder="장르 설명"></textarea></label>
@@ -351,6 +388,7 @@ details.fold[open] summary::after{content:'접기'}
         <label><input type="radio" name="theme" value="block"><span>블록</span></label>
         <label><input type="radio" name="theme" value="ticket"><span>티켓</span></label>
         <label><input type="radio" name="theme" value="chat"><span>메신저</span></label>
+        <label><input type="radio" name="theme" value="player"><span>플레이어</span></label>
       </div>
       <h3 class="fh">색 면 위치</h3>
       <div class="seg" role="radiogroup" aria-label="색 면 위치">
@@ -519,7 +557,7 @@ const TH = {
       const P = parts(D);
       const sec = (t, b) => `<section><h2>&gt; ${t}</h2>${b}</section>`;
       const box = (on) => `<span class="bx" style="${on ? 'background:' + D.c : ''}">${on ? CHECK(D.on) : ''}</span>`;
-      const rp = `<div class="rp" id="rp">${D.hasG ? sec('파는 장르', P.chips + P.gd) : ''}${D.ngs.length ? sec('NG 요소', P.ng('*', true)) : ''}${D.traits.length ? sec('성향', P.tr(box)) : ''}${D.memo ? sec('한마디', P.memo) : ''}</div>`;
+      const rp = `<div class="rp" id="rp">${D.hasG ? sec('소비 장르', P.chips + P.gd) : ''}${D.ngs.length ? sec('NG 요소', P.ng('*', true)) : ''}${D.traits.length ? sec('성향', P.tr(box)) : ''}${D.memo ? sec('한마디', P.memo) : ''}</div>`;
       return `<div class="shd" aria-hidden="true"></div><div class="frame"><div class="tb"><span>${esc(D.hid || 'profile')}.txt — ${esc(D.nick)}</span><span class="ctl" aria-hidden="true"><i></i><i></i><i class="f"></i></span></div><div class="bd">${lp}${rp}</div><div class="sb"><span>${esc(D.sbL)}</span><span>${esc(D.sbR)}</span></div></div>`;
     }
   },
@@ -530,7 +568,7 @@ const TH = {
       let n = 0;
       const sec = (cls, t, b) => `<section class="s ${cls}"><h2><i>${String(++n).padStart(2, '0')}</i>${t}</h2>${b}</section>`;
       const box = (on) => `<span class="bx" style="${on ? 'background:' + D.c : ''}">${on ? CHECK(D.on) : ''}</span>`;
-      const rp = `<div class="rp" id="rp">${D.hasG ? sec('s-genre', '파는 장르', P.chips + P.gd) : ''}${D.ngs.length ? sec('s-ng', 'NG 요소', P.ng(XMARK, false)) : ''}${D.traits.length ? sec('s-tr', '성향', P.tr(box)) : ''}${D.memo ? sec('s-memo', '한마디', P.memo) : ''}</div>`;
+      const rp = `<div class="rp" id="rp">${D.hasG ? sec('s-genre', '소비 장르', P.chips + P.gd) : ''}${D.ngs.length ? sec('s-ng', 'NG 요소', P.ng(XMARK, false)) : ''}${D.traits.length ? sec('s-tr', '성향', P.tr(box)) : ''}${D.memo ? sec('s-memo', '한마디', P.memo) : ''}</div>`;
       return `<div class="frame"><div class="bd">${lp}${rp}</div></div>`;
     }
   },
@@ -542,7 +580,7 @@ const TH = {
       const box = (on) => `<span class="bx" style="${on ? 'background:' + D.c : ''}"></span>`;
       const cols = [D.ngs.length ? sec('NG 요소', P.ng('×', false)) : '', D.traits.length ? sec('성향', P.tr(box)) : ''].filter(Boolean);
       const bars = `<div class="bars" aria-hidden="true">${BARS.map((w) => `<i style="width:${w}px"></i>`).join('')}</div>`;
-      const rp = `<div class="rp" id="rp">${D.hasG ? sec('파는 장르', P.chips + P.gd) : ''}${cols.length ? `<div class="duo" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cols.join('')}</div>` : ''}<div class="foot">${D.memo ? sec('한마디', P.memo) : ''}${bars}</div></div>`;
+      const rp = `<div class="rp" id="rp">${D.hasG ? sec('소비 장르', P.chips + P.gd) : ''}${cols.length ? `<div class="duo" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cols.join('')}</div>` : ''}<div class="foot">${D.memo ? sec('한마디', P.memo) : ''}${bars}</div></div>`;
       return `<div class="frame"><div class="bd">${lp}${rp}</div></div>`;
     }
   },
@@ -551,13 +589,27 @@ const TH = {
     build(D, lp) {
       const P = parts(D);
       const mi = (t, b) => `<div class="mi"><h2>${t}</h2><div class="bb">${b}</div></div>`;
-      const box = (on) => `<span class="bx${on ? '' : ' o'}">${on ? CHECK('#FFFFFF') : ''}</span>`;
-      const ins = [D.hasG ? mi('파는 장르', P.chips + P.gd) : '', D.ngs.length ? mi('NG 요소', P.ng('•', false)) : '', D.traits.length ? mi('성향', P.tr(box)) : ''].join('');
+      const box = (on) => `<span class="bx${on ? '' : ' o'}">${on ? CHECK(D.on) : ''}</span>`;
+      const ins = [D.hasG ? mi('소비 장르', P.chips + P.gd) : '', D.ngs.length ? mi('NG 요소', P.ng('•', false)) : '', D.traits.length ? mi('성향', P.tr(box)) : ''].join('');
       const SV = (d) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
       const top = `<div class="tbar"><span class="bk">${SV('<path d="M15 5l-7 7 7 7"/>')}</span><b></b><span class="dt" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
       const rp = `<div class="rp" id="rp">${top}<div class="msgs">${ins}${D.memo ? `<div class="mo">${P.memo}</div>` : ''}</div><div class="cbar"><span>${esc(D.sbL)}</span><span>${esc(D.sbR)}</span></div></div>`;
       return `<div class="frame"><div class="bd">${lp}${rp}</div></div>`;
     }
+  }
+};
+TH.player = {
+  lpw: 300, tag: '',
+  extra() {
+    const SV = (d, w, fill) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
+    return `<div class="pc" aria-hidden="true"><div class="pbar"><i></i><b></b></div><div class="pctl">${SV('<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>', 22)}${SV('<path d="M6 5h2v14H6zM20 5v14L9 12z"/>', 28, 1)}<span class="pp">${SV('<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>', 24, 1)}</span>${SV('<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>', 28, 1)}${SV('<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>', 22)}</div></div>`;
+  },
+  build(D, lp) {
+    const NO = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
+    const tracks = D.genres.map((g, i) => `<li class="${g.m ? 'm' : ''}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="tt">${esc(g.t)}</span>${g.m ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}</li>`).join('');
+    const sws = D.traits.map((x) => `<div class="${x.on ? 'on' : 'off'}"><span>${esc(x.t)}</span><span class="sw2" aria-hidden="true"><i></i></span></div>`).join('');
+    const rp = `<div class="rp" id="rp">${D.hasG ? `<section><h2 class="big">소비 장르</h2>${D.gdesc ? `<p class="gd">${esc(D.gdesc)}</p>` : ''}${tracks ? `<ol class="trk">${tracks}</ol>` : ''}</section>` : ''}${D.ngs.length ? `<section><h2>NG 요소</h2><ul class="ngp">${D.ngs.map((l) => `<li>${NO}<span>${esc(l)}</span></li>`).join('')}</ul></section>` : ''}${D.traits.length ? `<section><h2>성향</h2><div class="sws">${sws}</div></section>` : ''}${D.memo ? `<section class="mbox"><h2>한마디</h2><p class="memo">${esc(D.memo)}</p></section>` : ''}</div>`;
+    return `<div class="frame"><div class="bd">${lp}${rp}</div></div>`;
   }
 };
 const POS = ['left', 'right', 'top', 'bottom'];
@@ -638,8 +690,13 @@ function renderCard() {
   card.className = `card t-${th} p-${pos}${S.grow ? ' auto' : ''}${photo ? ' ph' : ''}${fT.id ? ' cf-t' : ''}${fB.id ? ' cf-b' : ''}`;
   const nkCol = S.nkm === 'black' ? '#141414' : S.nkm === 'white' ? '#FFFFFF' : S.nkm === 'custom' && okHex(S.nkc) ? S.nkc : t.on;
   const obg = okHex(S.obg) ? S.obg : '';
+  const rgb = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const Lc = (() => { const q = rgb.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * q[0] + 0.7152 * q[1] + 0.0722 * q[2]; })();
+  const ink = `rgb(${rgb.map((v) => Math.round(v * (Lc > 0.45 ? 0.55 : 1))).join(',')})`;
+  const darkBg = obg && tone(obg).on === '#FFFFFF';
+  const extraVars = `--ink:${ink};--tint:rgba(${rgb.join(',')},.18);--mbg:${darkBg ? 'rgba(255,255,255,.08)' : '#FFFFFF'};--ln4:${darkBg ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.09)'};--trk2:${tone(okHex(nkCol) ? nkCol : '#141414').on === '#141414' ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.2)'};`;
   const trans = S.obg === 'transparent' && (th === 'win' || th === 'ticket');
-  card.style.cssText = (obg ? `--obg:${obg};--otx:${tone(obg).on};` : trans ? '--obg:repeating-conic-gradient(#D9D6CE 0 25%,#FFFFFF 0 50%) 0 0/20px 20px;' : '') + `--c:${c};--on:${nkCol};--onS:${t.onS};--nk:${nkCol};--fs:${Math.round((+S.fs || 20) * (fB.k || 1))}px;` + (fT.id ? `--ft:'${fT.id}',sans-serif;--ftw:${fT.w};` : '') + (fB.id ? `--fb:'${fB.id}',sans-serif;` : '') + (T.photoOnCard ? photoCss : '');
+  card.style.cssText = extraVars + (obg ? `--obg:${obg};--otx:${tone(obg).on};` : trans ? '--obg:repeating-conic-gradient(#D9D6CE 0 25%,#FFFFFF 0 50%) 0 0/20px 20px;' : '') + `--c:${c};--on:${nkCol};--onS:${t.onS};--nk:${nkCol};--fs:${Math.round((+S.fs || 20) * (fB.k || 1))}px;` + (fT.id ? `--ft:'${fT.id}',sans-serif;--ftw:${fT.w};` : '') + (fB.id ? `--fb:'${fB.id}',sans-serif;` : '') + (T.photoOnCard ? photoCss : '');
   const D = {
     c, on: nkCol, nick, hid, photoUrl: photo ? S.photo : '',
     genres: S.genres.filter((g) => g.t.trim()),
@@ -652,7 +709,7 @@ function renderCard() {
   const nm = `<div class="nm${photo ? ' boxed' : ''}"><h1 style="font-size:${nfs}px">${esc(nick)}</h1>${hid ? `<p>@${esc(hid)}</p>` : ''}</div>`;
   const tag = T.tag ? `<div class="tag${photo ? ' boxed' : ''}">${T.tag}</div>` : '';
   const notch = T.notch ? '<span class="nt n1" aria-hidden="true"></span><span class="nt n2" aria-hidden="true"></span>' : '';
-  const lp = `<div class="lp" style="${T.photoOnCard ? '' : photoCss}">${tag}${nm}${notch}</div>`;
+  const lp = `<div class="lp" style="${T.photoOnCard ? '' : photoCss}">${tag}${nm}${T.extra ? T.extra(D) : ''}${notch}</div>`;
   card.innerHTML = T.build(D, lp);
   if (photo) {
     const tg = T.photoOnCard ? card : card.querySelector('.lp');
@@ -739,7 +796,7 @@ function syncForm() {
   $('nkPick').value = okHex(S.nkc) ? S.nkc : '#141414';
   if (document.activeElement !== $('nkHex')) $('nkHex').value = (S.nkc || '').toUpperCase();
   document.querySelectorAll('input[name=pos]').forEach((r) => { r.checked = r.value === S.pos; });
-  $('sbBox').classList.toggle('hid', S.theme !== 'win' && S.theme !== 'chat');
+  $('sbBox').classList.toggle('hid', !['win', 'chat'].includes(S.theme));
   $('px').value = S.px; $('py').value = S.py; $('pz').value = +S.pz || 100;
   $('nks').value = +S.nks || 100;
   $('nksVal').textContent = (+S.nks || 100) === 100 ? '자동 (글자 수에 맞춰)' : `자동의 ${+S.nks}%`;
