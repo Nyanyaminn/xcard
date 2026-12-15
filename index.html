@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/kyobo-hand@0.1.0/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/lee-seoyun@0.1.0/index.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#E6E4DE,#171614);--pn:light-dark(#FFFFFF,#24231F);--ink:light-dark(#141414,#EDEBE5);--mut:light-dark(#5A5853,#A8A59D);--ln:light-dark(#141414,#5C5A54);--fld:light-dark(#F7F6F2,#1C1B18)}
+:root{color-scheme:light dark;--bg:light-dark(#E6E4DE,#171614);--pn:light-dark(#FFFFFF,#24231F);--ink:light-dark(#141414,#EDEBE5);--mut:light-dark(#5A5853,#A8A59D);--ln:light-dark(#141414,#5C5A54);--fld:light-dark(#FFFFFF,#1C1B18);--ln2:light-dark(#DEDAD1,#3A3934);--ln3:light-dark(#B9B4A8,#5C5A54);--trk:light-dark(#F0EEE9,#2C2B27);--ring:light-dark(rgba(20,20,20,.08),rgba(255,255,255,.12))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip}
@@ -57,10 +57,12 @@ button{cursor:pointer}
 .top h1{margin:0;font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
 .top p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
-.btn{min-height:44px;padding:0 18px;border:2px solid var(--ln);background:var(--pn);font-weight:600;border-radius:8px}
-.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{min-height:42px;padding:0 18px;border:1px solid var(--ln2);background:var(--pn);font-size:14.5px;font-weight:600;border-radius:11px;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--ln3)}
+.btn.pri{background:var(--ink);color:var(--pn);border-color:var(--ink)}
+.btn.pri:hover{opacity:.88}
 .btn:disabled{opacity:.5;cursor:default}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start;padding:20px clamp(16px,3vw,32px) 40px;max-width:1640px;margin:0 auto}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:24px;align-items:start;padding:20px clamp(16px,3vw,32px) 40px;max-width:1640px;margin:0 auto}
 @media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}}
 .pv{position:sticky;top:16px}
 @media(max-width:960px){.pv{position:static}}
@@ -204,65 +206,73 @@ button{cursor:pointer}
 
 <aside class="ed" aria-label="편집">
 <style>
-.ed{display:flex;flex-direction:column;gap:14px}
-.pnl{background:var(--pn);border:2px solid var(--ln);border-radius:10px;padding:16px 16px 18px}
-.pnl h2{margin:0 0 12px;font-size:17px;font-weight:700}
-.pnl h2 small{font-weight:400;color:var(--mut);font-size:13px;margin-left:6px}
-.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.ed{display:flex;flex-direction:column;gap:12px}
+.pnl{background:var(--pn);border:1px solid var(--ln2);border-radius:16px;padding:18px 18px 20px}
+.pnl h2{margin:0 0 14px;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.pnl h2 small{font-weight:400;color:var(--mut);font-size:12px;margin-left:6px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .fld:last-child{margin-bottom:0}
-.fld>span{font-size:14px;color:var(--mut)}
-.txt,textarea{width:100%;min-height:44px;padding:9px 12px;border:2px solid var(--ln);border-radius:6px;background:var(--fld);font-size:16px}
-textarea{min-height:96px;resize:vertical;line-height:1.5}
-.seg{display:flex;border:2px solid var(--ln);border-radius:8px;overflow:hidden}
+.fld>span{font-size:12.5px;font-weight:500;color:var(--mut)}
+.txt,textarea{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--ln2);border-radius:10px;background:var(--fld);font-size:15px;transition:border-color .15s,box-shadow .15s}
+.txt:hover,textarea:hover{border-color:var(--ln3)}
+.txt:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--ring)}
+textarea{min-height:92px;resize:vertical;line-height:1.55}
+.seg{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--trk)}
 .seg label{flex:1;position:relative}
 .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:40px;font-size:15px;font-weight:500}
-.seg input:checked+span{background:var(--ink);color:var(--bg)}
-.seg input:focus-visible+span{outline:3px solid #2F4BFF;outline-offset:-3px}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:8px;margin:12px 0}
-.sw button{aspect-ratio:1;min-height:36px;border:2px solid var(--ln);border-radius:6px;padding:0}
-.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 4px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--mut);transition:background .15s,color .15s}
+.seg label:hover span{color:var(--ink)}
+.seg input:checked+span{background:var(--pn);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1),0 0 0 1px var(--ln2)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:1px}
+.sw{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.sw button{width:30px;height:30px;flex:none;border:0;border-radius:50%;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .12s}
+.sw button:hover{transform:scale(1.08)}
+.sw button[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px var(--pn),0 0 0 4px var(--ink)}
 .crow{display:flex;gap:8px;align-items:center}
-.crow input[type=color]{width:52px;height:44px;padding:2px;border:2px solid var(--ln);border-radius:6px;background:var(--fld)}
-.crow .txt{flex:1;font-family:'IBM Plex Mono',monospace}
-.ib{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid var(--ln);border-radius:6px;background:var(--pn);padding:0}
-.ib:disabled{opacity:.3;cursor:default}
-.ib[aria-pressed=true]{background:var(--sel,#2F4BFF);color:var(--selOn,#fff)}
-.lst{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.row{display:flex;gap:6px;align-items:flex-start}
-.row .txt{flex:1}
-textarea.one{min-height:44px;resize:none;overflow:hidden;display:block}
-.ck{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center}
-.ck input{width:24px;height:24px;accent-color:var(--sel,#2F4BFF);margin:0}
-.add{width:100%;min-height:44px;border:2px dashed var(--ln);border-radius:6px;background:transparent;font-weight:600}
+.crow input[type=color]{width:42px;height:42px;flex:none;padding:4px;border:1px solid var(--ln2);border-radius:10px;background:var(--fld);cursor:pointer}
+.crow .txt{flex:1;font-family:'IBM Plex Mono',monospace;font-size:14px}
+.ib{width:36px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;border:0;border-radius:9px;background:transparent;color:var(--mut);padding:0;transition:background .15s,color .15s}
+.ib:hover{background:var(--trk);color:var(--ink)}
+.ib:disabled{opacity:.25;cursor:default;background:transparent}
+.ib[aria-pressed=true]{color:var(--ink)}
+.ib[aria-pressed=true] svg{color:var(--sel,#2F4BFF);filter:drop-shadow(0 0 0 var(--ink))}
+.crow .ib{width:42px;border:1px solid var(--ln2)}
+.lst{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.row{display:flex;gap:2px;align-items:flex-start}
+.row .txt{flex:1;margin-right:4px}
+textarea.one{min-height:42px;resize:none;overflow:hidden;display:block}
+.ck{width:34px;height:42px;flex:none;display:flex;align-items:center;justify-content:center}
+.ck input{width:19px;height:19px;accent-color:var(--ink);margin:0;cursor:pointer}
+.add{width:100%;min-height:42px;border:1px dashed var(--ln3);border-radius:10px;background:transparent;font-size:14px;font-weight:600;color:var(--mut);transition:color .15s,border-color .15s,background .15s}
+.add:hover{color:var(--ink);border-color:var(--ink);background:var(--trk)}
 .ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .ph .btn{flex:1}
-.rng{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;margin-top:12px;font-size:14px;color:var(--mut)}
+.rng{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;margin-top:12px;font-size:13px;color:var(--mut)}
 .rng input{width:100%;accent-color:var(--ink)}
 .hid{display:none!important}
-.hint{margin:8px 0 0;font-size:13px;color:var(--mut)}
-#obgSw button[data-o=""]{font-size:12px;font-weight:600;background:repeating-linear-gradient(45deg,#E6E4DE 0 6px,#F6F5F1 6px 12px);color:#141414}
-.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:var(--pn);border:2px solid var(--ln);border-radius:10px}
-.tabs button{min-height:44px;border:0;border-radius:6px;background:transparent;font-size:16px;font-weight:700}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.pane{display:flex;flex-direction:column;gap:14px}
+.hint{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+#obgSw{gap:7px}
+#obgSw button[data-o=""]{background:repeating-linear-gradient(45deg,#E6E4DE 0 4px,#FFFFFF 4px 8px)}
+.tabs{position:sticky;top:12px;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;background:var(--trk);border:1px solid var(--ln2);border-radius:14px;box-shadow:0 4px 14px -8px rgba(0,0,0,.25)}
+.tabs button{min-height:38px;border:0;border-radius:10px;background:transparent;font-size:14.5px;font-weight:600;color:var(--mut);transition:background .15s,color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--pn);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pane{display:flex;flex-direction:column;gap:12px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.fh{margin:18px 0 8px;font-size:12.5px;font-weight:600;color:var(--mut)}
 .fh.first{margin-top:0}
-#sw{grid-template-columns:repeat(6,minmax(0,1fr))}
-#obgSw{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
-#obgSw button{min-height:30px}
-.fh small{font-weight:400;font-size:12px;margin-left:6px}
-details.fold{margin-top:14px;border-top:1.5px solid var(--ln);padding-top:6px}
+.fh small{font-weight:400;font-size:11.5px;margin-left:6px}
+details.fold{margin-top:16px;border-top:1px solid var(--ln2);padding-top:6px}
 details.fold summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}
 details.fold summary::-webkit-details-marker{display:none}
-.ft{font-size:14px;font-weight:600;color:var(--mut)}
-details.fold summary::after{content:'고르기';font-size:13px;font-weight:600;padding:4px 10px;border:1.5px solid var(--ln);border-radius:999px}
+.ft{font-size:12.5px;font-weight:600;color:var(--mut)}
+details.fold summary::after{content:'고르기';font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--trk);color:var(--ink)}
 details.fold[open] summary::after{content:'접기'}
 .sum{flex:1;min-width:0;font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fh{margin:14px 0 8px;font-size:14px;font-weight:600;color:var(--mut)}
 .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.fg button{min-height:44px;padding:4px 6px;border:2px solid var(--ln);border-radius:6px;background:var(--pn);font-size:15px;line-height:1.2;word-break:keep-all}
-.fg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fg button{min-height:44px;padding:4px 6px;border:1px solid var(--ln2);border-radius:10px;background:var(--pn);font-size:14.5px;line-height:1.2;word-break:keep-all;transition:border-color .15s,background .15s}
+.fg button:hover{border-color:var(--ln3);background:var(--trk)}
+.fg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--trk)}
 </style>
   <div class="tabs" role="tablist" aria-label="편집 메뉴">
     <button type="button" role="tab" id="tabC" aria-selected="true" aria-controls="paneC">내용 쓰기</button>
@@ -285,12 +295,12 @@ details.fold[open] summary::after{content:'접기'}
       <h2>파는 장르 <small>★ = 색 강조</small></h2>
       <div class="lst" id="gl"></div>
       <button class="add" type="button" id="gAdd">＋ 장르 추가</button>
-      <label class="fld" style="margin-top:14px"><span>장르 설명 (비우면 안 나와)</span><textarea id="gdesc" style="min-height:72px" placeholder="최애, 주력 CP, 요즘 빠진 것 같은 거"></textarea></label>
+      <label class="fld" style="margin-top:14px"><span>장르 설명 (비우면 안 나와)</span><textarea id="gdesc" style="min-height:72px" placeholder="장르 설명"></textarea></label>
     </div>
     <div class="pnl">
       <h2>NG 요소 <small>한 줄에 하나씩</small></h2>
-      <textarea id="ng" aria-label="NG 요소" placeholder="* 이런 식으로
-* 한 줄에 하나씩"></textarea>
+      <textarea id="ng" aria-label="NG 요소" placeholder="* NG 요소들 나열
+* 한 줄에 하나씩 적으면 됩니다"></textarea>
     </div>
     <div class="pnl">
       <h2>성향 <small>체크 = 칸 채움</small></h2>
@@ -418,10 +428,10 @@ const fresh = () => ({
   nick: '닉네임', handle: 'yourid', mode: 'solid', color: '#C8E64A', mine: [],
   photo: null, px: 50, py: 50, fs: 20, grow: true, theme: 'win', pos: 'left', fontT: '', fontB: '', nkm: 'auto', nkc: '#141414', obg: '', sbL: '천천히 읽어줘', sbR: '',
   genres: [{ id: nid(), t: '메인 장르', m: true }, { id: nid(), t: '장르 2', m: false }, { id: nid(), t: '장르 3', m: false }],
-  ng: '* NG 요소 하나\n* 한 줄에 하나씩 적으면 돼',
+  ng: '* NG 요소들 나열\n* 한 줄에 하나씩 적으면 됩니다',
   traits: [{ id: nid(), t: '구독 · 언팔 자유', on: true }, { id: nid(), t: '멘션 · 리플 환영', on: true }, { id: nid(), t: '알티 많음', on: false }, { id: nid(), t: '성인', on: true }],
   memo: '하고 싶은 말을 자유롭게 적는 칸',
-  gdesc: '장르 설명을 적는 칸. 최애나 주력 CP 같은 거.'
+  gdesc: '장르 설명을 적는 칸'
 });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
@@ -605,7 +615,7 @@ function renderCard() {
 
 const OBG = ['', '#FFFFFF', '#F4F1EA', '#E6E4DE', '#DCE7F5', '#F9DDE5', '#E3F2DC', '#2A2A2E', '#141414'];
 function renderObg() {
-  $('obgSw').innerHTML = OBG.map((h) => `<button type="button" data-o="${h}" aria-pressed="${(S.obg || '') === h}" aria-label="${h || '디자인 기본'}" style="${h ? 'background:' + h : ''}">${h ? '' : '기본'}</button>`).join('');
+  $('obgSw').innerHTML = OBG.map((h) => `<button type="button" data-o="${h}" aria-pressed="${(S.obg || '') === h}" aria-label="${h || '디자인 기본'}" title="${h || '디자인 기본'}" style="${h ? 'background:' + h : ''}"></button>`).join('');
   $('obgPick').value = okHex(S.obg) ? S.obg : '#E6E4DE';
   if (document.activeElement !== $('obgHex')) $('obgHex').value = (S.obg || '').toUpperCase();
   $('obgBox').classList.toggle('hid', S.theme === 'chat');
