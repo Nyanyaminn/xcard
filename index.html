@@ -436,6 +436,13 @@ const fresh = () => ({
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
 if (![17, 20, 23].includes(+S.fs)) S.fs = +S.fs < 17 ? 17 : 20;
+{
+  const F = fresh();
+  const OLD_NG = ['NG 요소를 줄글로 적는 칸이야.\n줄바꿈도 그대로 들어가.', '* NG 요소 하나\n* 한 줄에 하나씩 적으면 돼'];
+  const OLD_GD = ['장르 설명을 적는 칸. 최애나 주력 CP 같은 거.'];
+  if (OLD_NG.includes(S.ng)) S.ng = F.ng;
+  if (OLD_GD.includes(S.gdesc)) S.gdesc = F.gdesc;
+}
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const okHex = (h) => /^#[0-9a-fA-F]{6}$/.test(h);
