@@ -229,8 +229,6 @@ button{cursor:pointer}
 .trk{list-style:none;padding:0;margin:.3em 0 0!important}
 .trk li{display:flex;align-items:center;gap:.9em;padding:.5em .8em;border-bottom:1px solid var(--ln4)}
 .trk li.m{background:var(--tint);border-radius:10px;border-bottom-color:transparent;font-weight:700}
-.trk .n{width:1.5em;flex:none;font-size:.78em;opacity:.55}
-.trk li.m .n{opacity:1;color:var(--ink)}
 .trk .tt{flex:1;min-width:0;overflow-wrap:anywhere}
 .eq{display:flex;align-items:flex-end;gap:3px;height:.9em;flex:none}
 .eq i{width:4px;background:var(--ink)}
@@ -606,7 +604,7 @@ TH.player = {
   },
   build(D, lp) {
     const NO = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
-    const tracks = D.genres.map((g, i) => `<li class="${g.m ? 'm' : ''}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="tt">${esc(g.t)}</span>${g.m ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}</li>`).join('');
+    const tracks = D.genres.map((g) => `<li class="${g.m ? 'm' : ''}"><span class="tt">${esc(g.t)}</span>${g.m ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}</li>`).join('');
     const sws = D.traits.map((x) => `<div class="${x.on ? 'on' : 'off'}"><span>${esc(x.t)}</span><span class="sw2" aria-hidden="true"><i></i></span></div>`).join('');
     const rp = `<div class="rp" id="rp">${D.hasG ? `<section><h2 class="big">소비 장르</h2>${D.gdesc ? `<p class="gd">${esc(D.gdesc)}</p>` : ''}${tracks ? `<ol class="trk">${tracks}</ol>` : ''}</section>` : ''}${D.ngs.length ? `<section><h2>NG 요소</h2><ul class="ngp">${D.ngs.map((l) => `<li>${NO}<span>${esc(l)}</span></li>`).join('')}</ul></section>` : ''}${D.traits.length ? `<section><h2>성향</h2><div class="sws">${sws}</div></section>` : ''}${D.memo ? `<section class="mbox"><h2>한마디</h2><p class="memo">${esc(D.memo)}</p></section>` : ''}</div>`;
     return `<div class="frame"><div class="bd">${lp}${rp}</div></div>`;
